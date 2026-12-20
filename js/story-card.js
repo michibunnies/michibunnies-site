@@ -29,7 +29,7 @@ window.StoryCard = (function(){
     moon(900,190,86,C.gold,C.teal);
     ctx.fillStyle=C.orange;ctx.beginPath();ctx.moveTo(-40,1640);ctx.bezierCurveTo(120,1560,260,1700,200,1800);ctx.bezierCurveTo(150,1890,0,1880,-60,1860);ctx.fill();
     ctx.fillStyle=C.olive;ctx.beginPath();ctx.arc(1090,1800,130,0,7);ctx.fill();
-    ctx.strokeStyle=C.mustard;ctx.lineWidth=5;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(1090,1800,160+k*24,Math.PI*1.12,Math.PI*1.42);ctx.stroke();}
+    ctx.strokeStyle=C.mustard;ctx.lineWidth=5;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(1090,1800,160+k*24,Math.PI*1.0,Math.PI*1.22);ctx.stroke();}
     burst(1000,560,70,12,C.mustard);
     [[640,110,18,C.cream],[1010,420,12,C.gold],[700,300,10,C.gold],[60,640,14,C.gold],[1030,980,16,C.cream],[290,1700,12,C.gold],[1010,1290,18,C.cream]].forEach(a=>star4(...a));
     // tarot-card frame
