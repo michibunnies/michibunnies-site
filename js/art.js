@@ -186,3 +186,77 @@ window.ART = [
  }
 ];
 window.ART_BY_ID = Object.fromEntries(window.ART.map(a=>[a.id,a]));
+
+// Collections (same as the Fine Art America shop). Add a painting id to a list to put it in that collection.
+window.COLLECTIONS = [
+ {
+  "id": "portraits",
+  "name": "Portraits",
+  "art": [
+   "an-empty-fire",
+   "into-the-unknown",
+   "grief-and-relief",
+   "rosie-and-blue",
+   "soft-and-intense",
+   "somethings-coming",
+   "wont-bite",
+   "portrait-of-patty-payne",
+   "woman-with-red-cup",
+   "trench",
+   "smoke-and-lines",
+   "blue-boy",
+   "focus-on-the-outcome"
+  ]
+ },
+ {
+  "id": "romantic-interests",
+  "name": "Romantic Interests",
+  "art": [
+   "into-the-unknown",
+   "soft-and-intense",
+   "somethings-coming",
+   "wont-bite",
+   "man-with-guitar"
+  ]
+ },
+ {
+  "id": "coming-of-age",
+  "name": "Coming of Age",
+  "art": [
+   "childhood-lake",
+   "me-myself-and-i",
+   "game-of-hearts",
+   "barry-on-a-mandolin",
+   "focus-on-the-outcome"
+  ]
+ },
+ {
+  "id": "animals",
+  "name": "Animals",
+  "art": [
+   "childhood-lake",
+   "me-myself-and-i",
+   "game-of-hearts",
+   "barry-on-a-mandolin",
+   "focus-on-the-outcome",
+   "dante-playing-games"
+  ]
+ },
+ {
+  "id": "inspired-by-classical-art",
+  "name": "Inspired by Classical Art",
+  "art": [
+   "portrait-of-patty-payne",
+   "woman-with-red-cup",
+   "barry-on-a-mandolin",
+   "screaming-at-the-golden-gate-bridge"
+  ]
+ },
+ {
+  "id": "nudes",
+  "name": "Nudes",
+  "art": [
+   "getting-cozy-with-claude"
+  ]
+ }
+];

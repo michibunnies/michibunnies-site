@@ -29,6 +29,23 @@ html{scroll-behavior:smooth}img{max-width:100%}
 .shop-link{font-weight:500;font-size:15px;padding:10px 4px}
 .story{margin:0;padding:16px 18px;background:#fff;border-left:3px solid #B5121B;border-radius:0 10px 10px 0;font-size:16px;line-height:1.65;color:#2E241E;animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.coll-label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8C6A3C}
+.coll-select{font:500 16px 'DM Sans',sans-serif;color:#1E1714;min-height:46px;padding:0 44px 0 16px;border:2px solid #1E1714;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%231E1714' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;-webkit-appearance:none;cursor:pointer;letter-spacing:0;text-transform:none}
+.viewer{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:12px}
+.stage{height:min(72vh,760px);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px;box-shadow:0 24px 50px -28px rgba(30,23,20,.6);transition:opacity .25s}
+.stage img.fade{opacity:0}
+.nav-arrow{width:52px;height:52px;border-radius:50%;border:2px solid #1E1714;background:#fff;font-size:32px;line-height:1;cursor:pointer;color:#1E1714;display:flex;align-items:center;justify-content:center;padding-bottom:4px}
+.nav-arrow:hover{background:#1E1714;color:#fff}
+.info{max-width:760px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.info-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.count{font-size:15px;color:#6B5A48;white-space:nowrap;padding-top:8px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.strip button{all:unset;flex:none;width:84px;aspect-ratio:4/5;border-radius:6px;overflow:hidden;cursor:pointer;opacity:.6;outline:3px solid transparent;outline-offset:2px;transition:opacity .15s,outline-color .15s;scroll-snap-align:center}
+.strip button:hover{opacity:1}
+.strip button.on{opacity:1;outline-color:#B5121B}
+.strip img{width:100%;height:100%;object-fit:cover}
+@media (max-width:640px){.viewer{grid-template-columns:minmax(0,1fr);position:relative}.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;font-size:26px;background:rgba(255,255,255,.9)}.nav-arrow.prev{left:4px}.nav-arrow.next{right:4px}.stage{height:62vh}.strip button{width:68px}}
 </style>
 </head>
 <body>
@@ -58,151 +75,24 @@ html{scroll-behavior:smooth}img{max-width:100%}
 <img src="images/art/somethings-coming.jpg" alt="Something's Coming, a painting by Michi Bunnies" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; box-shadow: 0 24px 60px -28px rgba(30,23,20,.5)">
 </section>
 
-<section id="portfolio" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 96px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #DCCFBF; padding-bottom: 20px">
-<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 600; font-size: 48px">Portfolio</h2>
-<p style="margin: 0; font-size: 17px; color: #4A3D33">Every painting is available as a print.</p>
+<section id="portfolio" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 96px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 14px 32px; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #DCCFBF; padding-bottom: 20px">
+<div><h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 600; font-size: 48px">Portfolio</h2>
+<p style="margin: 6px 0 0; font-size: 17px; color: #4A3D33">Every painting is available as a print.</p></div>
+<label class="coll-label">Collection
+<select id="coll" class="coll-select"></select></label>
 </div>
-<div class="art-grid">
-<figure class="art" id="art-an-empty-fire">
-<img src="images/art/an-empty-fire.jpg" alt="An Empty Fire, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">An Empty Fire</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-an-empty-fire">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/an-empty-fire-michelle-payne.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-an-empty-fire" hidden>A vibrant portrait of a person with expressive brushstrokes. The face is highlighted by dynamic colors, creating a dramatic effect.</p>
-</figure>
-<figure class="art" id="art-into-the-unknown">
-<img src="images/art/into-the-unknown.jpg" alt="Into the Unknown, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Into the Unknown</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-into-the-unknown">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/into-the-unknown-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-into-the-unknown" hidden>Bunnies created this piece while reflecting on the complexity of her love interest. The chaos, the beauty, the calm, the excitement, and the confusion. She was caught up in a love affair that felt enticing and beautiful, but ultimately to complicated and flawed. While reflecting on how this dynamic made her feel one evening she laid out almost every color she had and heavy handedly created swirls and scratches with the brush to capture just what was going on.</p>
-</figure>
-<figure class="art" id="art-grief-and-relief">
-<img src="images/art/grief-and-relief.jpg" alt="Grief and Relief, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Grief and Relief</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-grief-and-relief">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/grief-and-relief-michelle-payne.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-grief-and-relief" hidden>A colorful and abstract depiction of a womans face. The use of bold brushstrokes and vibrant hues creates an expressive and striking image.</p>
-</figure>
-<figure class="art" id="art-rosie-and-blue">
-<img src="images/art/rosie-and-blue.jpg" alt="Rosie and Blue, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Rosie and Blue</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-rosie-and-blue">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/rosie-and-blue-michelle-payne.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-rosie-and-blue" hidden>A colorful and dynamic portrait of a person depicted using bold brush strokes. The mix of bright colors creates an energetic and expressive composition.</p>
-</figure>
-<figure class="art" id="art-soft-and-intense">
-<img src="images/art/soft-and-intense.jpg" alt="Soft and Intense, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Soft and Intense</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-soft-and-intense">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/soft-and-intense-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-soft-and-intense" hidden>A vibrant abstract depiction of a human face with swirling colors and dynamic brushstrokes. The features merge seamlessly into the colorful background.</p>
-</figure>
-<figure class="art" id="art-wont-bite">
-<img src="images/art/wont-bite.jpg" alt="Won&#x27;t Bite, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Won&#x27;t Bite</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-wont-bite">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/wont-bite-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-wont-bite" hidden>An abstract depiction of a woman&#x27;s face blending with swirling colors. The vibrant strokes create a dynamic sense of movement and emotion.</p>
-</figure>
-<figure class="art" id="art-somethings-coming">
-<img src="images/art/somethings-coming.jpg" alt="Something&#x27;s Coming, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Something&#x27;s Coming</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-somethings-coming">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/somethings-coming-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-somethings-coming" hidden>Bunnies created this piece the night she felt a shift in a dynamic with a peer, like something different was emerging in their relationship. He had looked at her with such intensity and seemed to be radiating a light energetically coming from his throat and chest. After the interaction she went to her room to try to understand what had occurred by turning it into a piece of art. She felt the confusion that she captured through the flicks and swirls of her brush depicting fear with red, the knowing in blue, and the excitement in gold. The yellow symbolized the feeling of being guided by a higher wisdom and warmth she felt inside about what was to come. Green is often used in art to depict nature and envy, which felt resonant in that this feeling felt natural (like romantic desire often does), but is also tied to longing and a desire to have something one does not yet have. The orb coming from the neck became a symbol Michi used in her art frequently to try and show the energetic connection she often felt towards romantic interests.</p>
-</figure>
-<figure class="art" id="art-getting-cozy-with-claude">
-<img src="images/art/getting-cozy-with-claude.jpg" alt="Getting Cozy with Claude, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Getting Cozy with Claude</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-getting-cozy-with-claude">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/getting-cozy-with-claude-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-getting-cozy-with-claude" hidden>A reclining figure poses elegantly in front of a glowing fireplace. The vibrant colors and expressive brushstrokes convey warmth and relaxation.</p>
-</figure>
-<figure class="art" id="art-portrait-of-patty-payne">
-<img src="images/art/portrait-of-patty-payne.jpg" alt="Portrait of Grandma Patty, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Portrait of Grandma Patty</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-portrait-of-patty-payne">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/portrait-of-patty-payne-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-portrait-of-patty-payne" hidden>This is Michi Bunnies&#x27; Grandmother who passed away in 2026. Grandma Patty gave a headshot to her soon to be husband, Grandpa Bob, short after they started dating. This was a common practice in the 50s. After Patty went to heaven, Michi created this piece for her Grandfather. He currently has the original hanging in his house where he looks at it often. He was deeply touched by this gift. Bunnies tried to capture her grandma&#x27;s radiance, light, and sweetness. Michi really loved her grandmother and Patty was always a big supporter of Michi&#x27;s artistic expression. Bunnies hopes her grandma is looking over her from the spirit realm and enjoys this depiction of her. Bunnies hopes that when people look at this piece her grandma&#x27;s kindness and beautiful energy radiates and continues to positively impact the world.</p>
-</figure>
-<figure class="art" id="art-childhood-lake">
-<img src="images/art/childhood-lake.jpg" alt="Childhood Lake, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Childhood Lake</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-childhood-lake">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/childhood-lake-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-childhood-lake" hidden>This piece was created by Bunnies as a reflection on aging and how she is no longer in her childhood. She uses blue to represent comfort and the known, and a combination of red, yellow, and orange to represent change, potential, and the fear that that mix brought up for her. The rubber ducky captures innocence and youth, along with the handprint, and the geometric shapes. The handprint is done in a dark red to pull in both childhood finger painting and the grasping at a life she once knew. But like the phases of the moon (also depicted with the crescents and the circles), the piece points out how childhood is just a phase. There are two triangles, one pointing upward in yellow, optimistic about what&#x27;s to come, and one pointing downward, fearful about what is being left behind. Yet the blue at the top melting into the yellow, red, and orange demonstrate how childhood elements are always seeping into adulthood. The light blue, cloud-like figures at the top left remind us of the sky remind us that like clouds, life continues to shift and move, while the red square on the right is a warning to not be ridged for that will induce more fear.</p>
-</figure>
-<figure class="art" id="art-woman-with-red-cup">
-<img src="images/art/woman-with-red-cup.jpg" alt="Woman with Red Cup, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Woman with Red Cup</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-woman-with-red-cup">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/woman-with-red-cup-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-woman-with-red-cup" hidden>A vibrant portrait depicts a contemplative individual holding a glass of wine. Bold brushstrokes and rich colors create a dramatic effect.</p>
-</figure>
-<figure class="art" id="art-trench">
-<img src="images/art/trench.jpg" alt="Trench, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Trench</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-trench">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/trench-michelle-payne.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-trench" hidden>A vibrant, abstract portrait focuses on a young man&#x27;s face. Bold colors and brushstrokes give the piece a dynamic and expressive feel.</p>
-</figure>
-<figure class="art" id="art-smoke-and-lines">
-<img src="images/art/smoke-and-lines.jpg" alt="Smoke and Lines, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Smoke and Lines</span><span class="med">Sharpie on Bristol board</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-smoke-and-lines">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/smoke-and-lines-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-smoke-and-lines" hidden>A sketch of a man with a headband and cigarette, lined against a simple background. The man appears relaxed, wearing casual clothing.</p>
-</figure>
-<figure class="art" id="art-me-myself-and-i">
-<img src="images/art/me-myself-and-i.jpg" alt="Me, Myself, and I, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Me, Myself, and I</span><span class="med">Watercolor on Bristol board</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-me-myself-and-i">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/me-myself-and-i-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-me-myself-and-i" hidden>In her early 20s Bunnies was noticing the substance use going on around her and what she valued. She would often listen to the song &quot;Me, Myself, &amp; I&quot; by G-Easy when she was feeling lonely and conflicted. Her favorite line in the song is depicted in this piece, &quot;Cuz I got me for life&quot;. This is clearly laid out in the piece with the pink bunny in the middle looking confused while surrounded by a smoking pipe, beer bottles and cans, and a ring from a coffee cup encircling the piece.</p>
-</figure>
-<figure class="art" id="art-blue-boy">
-<img src="images/art/blue-boy.jpg" alt="Blue Boy, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Blue Boy</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-blue-boy">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/blue-boy-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-blue-boy" hidden>A person with expressive features gazes to the side. The vivid brushstrokes create a dynamic interplay of reds and blues across the face.</p>
-</figure>
-<figure class="art" id="art-game-of-hearts">
-<img src="images/art/game-of-hearts.jpg" alt="Game of Hearts, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Game of Hearts</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-game-of-hearts">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/game-of-hearts-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-game-of-hearts" hidden>A blue stuffed toy dog sits on a warm, textured surface. Surrounding objects like a remote and a small jar add a sense of everyday life.</p>
-</figure>
-<figure class="art" id="art-barry-on-a-mandolin">
-<img src="images/art/barry-on-a-mandolin.jpg" alt="Barry on a Mandolin, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Barry on a Mandolin</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-barry-on-a-mandolin">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/barry-on-a-mandolin-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-barry-on-a-mandolin" hidden>A teddy bear wearing blue overalls is lying on an acoustic guitar. Sunlight filters through a stained glass window in the background.</p>
-</figure>
-<figure class="art" id="art-focus-on-the-outcome">
-<img src="images/art/focus-on-the-outcome.jpg" alt="Focus on the Outcome, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Focus on the Outcome</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-focus-on-the-outcome">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/focus-on-the-outcome-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-focus-on-the-outcome" hidden>In art, squirrels often symbolize foresight, resourcefulness, and diligence—traits tied to their habit of hoarding food for winter—though their meaning shifts sharply between greed, wit, devotion, and prosperity depending on the era and culture. This piece by Bunnies encourages the viewer to reflect on their mindset and what their desires are in life. &quot;FOCUS ON THE OUTCOME YOU WANT&quot; written prominently over the face of a person that appears determined and visionary, reminds us to be intentional. Bunnies often uses blue to represent self, inner knowing, and calmness. The colorful surroundings capture the vivid and exciting potential of life if one chooses to follow their dreams.</p>
-</figure>
-<figure class="art" id="art-man-with-guitar">
-<img src="images/art/man-with-guitar.jpg" alt="The Man with a Guitar, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">The Man with a Guitar</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-man-with-guitar">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/man-with-guitar-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-man-with-guitar" hidden>A person playing a guitar is depicted with swirling colorful forms enveloping them. Energetic brushstrokes create a dynamic, flowing atmosphere.</p>
-</figure>
-<figure class="art" id="art-dante-playing-games">
-<img src="images/art/dante-playing-games.jpg" alt="Dante Playing Games, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Dante Playing Games</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-dante-playing-games">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/dante-playing-games-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-dante-playing-games" hidden>Here Bunnies depicts a lemur, named Dante, with striking eyes almost leaping off the canvas while having his hands on a Ouija board. He is surrounded by a circus-like vertical striped wall with menacing vines crawling about. Lemurs often represent ancestral spirits, balance, community, and the fragility of the natural world in artwork. He is welcoming us on a journey to explore the wild and magical world of the spirits.</p>
-</figure>
-<figure class="art" id="art-screaming-at-the-golden-gate-bridge">
-<img src="images/art/screaming-at-the-golden-gate-bridge.jpg" alt="Screaming at the Golden Gate Bridge, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Screaming at the Golden Gate Bridge</span><span class="med">Acrylic on canvas</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-screaming-at-the-golden-gate-bridge">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/screaming-at-the-golden-gate-bridge-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-screaming-at-the-golden-gate-bridge" hidden>The scene depicts a reinterpretation of the famous &#x27;Scream&#x27; figure set against the backdrop of the Golden Gate Bridge. The swirling colors and expressive brushstrokes create an intense emotional atmosphere.</p>
-</figure>
-<figure class="art" id="art-a-man-and-a-mandolin">
-<img src="images/art/a-man-and-a-mandolin.jpg" alt="A Man and a Mandolin, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">A Man and a Mandolin</span><span class="med">Watercolor on Bristol board</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-a-man-and-a-mandolin">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/a-man-and-a-mandolin-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-a-man-and-a-mandolin" hidden>A man is depicted playing a lute, surrounded by swirling colorful patterns. The image uses vibrant colors to create a dreamy atmosphere.</p>
-</figure>
-<figure class="art" id="art-is-it-fiction">
-<img src="images/art/is-it-fiction.jpg" alt="Is It Fiction?, a painting by Michi Bunnies" loading="lazy">
-<figcaption><span class="cap">Is It Fiction?</span><span class="med">Acrylic and charcoal on Bristol board</span></figcaption>
-<div class="art-btns"><button class="story-btn" aria-expanded="false" aria-controls="story-is-it-fiction">Learn the backstory</button><a class="shop-link" href="https://fineartamerica.com/featured/is-it-fiction-michi-bunnies.html" target="_blank" rel="noopener">Shop print</a></div>
-<p class="story" id="story-is-it-fiction" hidden>A monochromatic sketch of a woman is juxtaposed with a vibrant abstract background. The colorful swirls create a dynamic and contrasting scene.</p>
-</figure>
+<div class="viewer">
+<button class="nav-arrow prev" id="prev" aria-label="Previous painting">&#8249;</button>
+<div class="stage" id="stage"><img id="big" alt=""></div>
+<button class="nav-arrow next" id="next" aria-label="Next painting">&#8250;</button>
 </div>
+<div class="info">
+<div class="info-top"><div><h3 class="cap" id="vtitle" style="font-size: 28px; font-weight: 600"></h3><span class="med" id="vmed"></span></div><span class="count" id="vcount"></span></div>
+<div class="art-btns"><button class="story-btn" id="vstorybtn" aria-expanded="false" aria-controls="vstory">Learn the backstory</button><a class="shop-link" id="vshop" target="_blank" rel="noopener">Shop print</a></div>
+<p class="story" id="vstory" hidden></p>
+</div>
+<div class="strip" id="strip" role="list" aria-label="All paintings in this collection"></div>
 </section>
 
 <section id="quiz" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px">
@@ -258,11 +148,45 @@ html{scroll-behavior:smooth}img{max-width:100%}
 </div>
 </footer>
 </div>
+<script src="js/art.js?v=4"></script>
 <script>
-document.querySelectorAll('.story-btn').forEach(b=>b.addEventListener('click',()=>{
-  const p=document.getElementById(b.getAttribute('aria-controls')),open=b.getAttribute('aria-expanded')==='true';
-  b.setAttribute('aria-expanded',String(!open));p.hidden=open;b.textContent=open?'Learn the backstory':'Hide the backstory';
-}));
+{
+  const $=id=>document.getElementById(id);
+  let list=ART, i=0;
+  const sel=$('coll');
+  sel.add(new Option('All work ('+ART.length+')','all'));
+  COLLECTIONS.forEach(c=>sel.add(new Option(c.name+' ('+c.art.length+')',c.id)));
+  function setColl(id){ list = id==='all' ? ART : COLLECTIONS.find(c=>c.id===id).art.map(x=>ART_BY_ID[x]); sel.value=id; buildStrip(); }
+  function buildStrip(){ const s=$('strip'); s.innerHTML='';
+    list.forEach((a,k)=>{ const b=document.createElement('button'); b.setAttribute('aria-label',a.title); b.setAttribute('role','listitem');
+      const im=new Image(); im.src=a.img; im.alt=''; im.loading='lazy'; b.appendChild(im); b.onclick=()=>go(k); s.appendChild(b); }); }
+  function go(k, keepStory){
+    i=(k+list.length)%list.length; const a=list[i], big=$('big');
+    big.classList.add('fade');
+    const pre=new Image(); pre.onload=pre.onerror=()=>{ big.src=a.img; big.alt=a.title+', a painting by Michi Bunnies'; big.classList.remove('fade'); }; pre.src=a.img;
+    $('vtitle').textContent=a.title; $('vmed').textContent=a.medium; $('vcount').textContent=(i+1)+' / '+list.length;
+    $('vshop').href=a.shop; $('vstory').textContent=a.story;
+    const open=!!keepStory; $('vstory').hidden=!open; $('vstorybtn').setAttribute('aria-expanded',String(open)); $('vstorybtn').textContent=open?'Hide the backstory':'Learn the backstory';
+    [...$('strip').children].forEach((b,n)=>b.classList.toggle('on',n===i));
+    const on=$('strip').children[i]; if(on) on.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+    [list[(i+1)%list.length],list[(i-1+list.length)%list.length]].forEach(n=>{ new Image().src=n.img; });
+  }
+  $('prev').onclick=()=>go(i-1, !$('vstory').hidden);
+  $('next').onclick=()=>go(i+1, !$('vstory').hidden);
+  $('vstorybtn').onclick=()=>{ const p=$('vstory'),b=$('vstorybtn'),open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!open)); p.hidden=open; b.textContent=open?'Learn the backstory':'Hide the backstory'; };
+  sel.onchange=()=>{ setColl(sel.value); go(0); };
+  document.addEventListener('keydown',e=>{ if(e.target.closest('input,select,textarea')) return;
+    const r=$('portfolio').getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    if(e.key==='ArrowRight') $('next').click(); if(e.key==='ArrowLeft') $('prev').click(); });
+  let x0=null; const st=$('stage');
+  st.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true});
+  st.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>45) (dx<0?$('next'):$('prev')).click(); });
+  setColl('all');
+  const m=location.hash.match(/^#art-(.+)$/);
+  if(m && ART_BY_ID[m[1]]){ go(ART.findIndex(a=>a.id===m[1]), true); setTimeout(()=>$('portfolio').scrollIntoView(),60); }
+  else go(0);
+}
 </script>
 </body>
 </html>
