@@ -29,7 +29,7 @@ window.StoryCard = (function(){
     for(let i=0;i<170;i++){const x=rnd()*W,y=rnd()*H,r=rnd()*2.2+.6;ctx.fillStyle=`rgba(244,235,221,${(.25+rnd()*.6).toFixed(2)})`;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
     // glowing crescent moon
     const mx=905,my=420,mr=105;{const g=ctx.createRadialGradient(mx,my,mr*.6,mx,my,mr*2.4);g.addColorStop(0,'rgba(232,196,120,.35)');g.addColorStop(1,'rgba(232,196,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(mx,my,mr*2.4,0,7);ctx.fill();}
-    ctx.save();ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.arc(mx+mr*.45,my-mr*.25,mr*.88,0,7,true);ctx.fillStyle=C.gold;ctx.fill('evenodd');ctx.restore();
+    {const m=document.createElement('canvas');m.width=m.height=mr*2+4;const mc=m.getContext('2d');mc.fillStyle=C.gold;mc.beginPath();mc.arc(mr+2,mr+2,mr,0,7);mc.fill();mc.globalCompositeOperation='destination-out';mc.beginPath();mc.arc(mr+2+mr*.45,mr+2-mr*.25,mr*.88,0,7);mc.fill();ctx.drawImage(m,mx-mr-2,my-mr-2);}
     // moon phases along the top
     for(let k=0;k<7;k++){const x=560+k*64,y=118,r=17;ctx.strokeStyle='rgba(232,196,120,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
       ctx.fillStyle=C.gold;ctx.beginPath();if(k===3){ctx.arc(x,y,r,0,7);}else{const f=(k<3?(3-k):(k-3))/3,left=k>3;ctx.arc(x,y,r,-Math.PI/2,Math.PI/2,left);ctx.ellipse(x,y,r*f,r,0,Math.PI/2,-Math.PI/2,!left);}ctx.fill();}
@@ -40,7 +40,7 @@ window.StoryCard = (function(){
     const swirl=(x,y,r,turns,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();for(let t=0;t<=turns*Math.PI*2;t+=.08){const rr2=r*t/(turns*Math.PI*2);const px=x+Math.cos(t)*rr2,py=y+Math.sin(t)*rr2;t?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();};
     swirl(120,1690,70,2.5,'rgba(232,196,120,.35)',3);swirl(990,1300,46,2.2,'rgba(244,235,221,.25)',3);swirl(1010,960,34,2,'rgba(232,196,120,.3)',3);
     // sparkles
-    [[600,240,16,C.cream],[1000,240,12,C.gold],[70,640,14,C.gold],[1020,1080,18,C.cream],[300,1735,12,C.gold],[1010,1580,16,C.gold],[530,95,10,C.cream]].forEach(a=>star4(...a));
+    [[720,250,16,C.cream],[1000,240,12,C.gold],[70,640,14,C.gold],[1020,1080,18,C.cream],[300,1735,12,C.gold],[1010,1580,16,C.gold],[530,95,10,C.cream]].forEach(a=>star4(...a));
     // tarot-card frame with corner stars
     ctx.strokeStyle='rgba(232,196,120,.6)';ctx.lineWidth=3;rr(32,32,W-64,H-64,28,ctx);ctx.stroke();
     ctx.strokeStyle='rgba(232,196,120,.25)';ctx.lineWidth=2;rr(46,46,W-92,H-92,20,ctx);ctx.stroke();
