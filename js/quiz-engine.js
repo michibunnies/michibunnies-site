@@ -64,7 +64,7 @@
       const im=new Image(); im.src=b.img; im.alt=''; im.loading='lazy'; l.append(im, b.title); row.appendChild(l); });
     const more = $('rmore'); more.innerHTML = '';
     (window.QUIZZES||[]).filter(z=>z.url!==Q.slug).slice(0,3).forEach(z=>{ const l=document.createElement('a'); l.href=z.url;
-      const im=new Image(); im.src=ART[z.cover].img; im.alt=''; im.loading='lazy'; l.append(im, z.title); more.appendChild(l); });
+      const im=new Image(); im.src=z.img||ART[z.cover].img; im.alt=''; im.loading='lazy'; l.append(im, z.title); more.appendChild(l); });
     show('result');
   }
 

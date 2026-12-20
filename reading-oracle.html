@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull an oracle card | Michi Bunnies</title>
+<meta name="description" content="An oracle card reading using Michi Bunnies paintings. Shuffle the deck, choose a card, and receive your message.">
+<meta property="og:title" content="Pull an oracle card">
+<meta property="og:description" content="An oracle card reading using Michi Bunnies paintings. Shuffle the deck, choose a card, and receive your message.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/cover-oracle.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main class="wide">
+<section class="screen on center" id="intro">
+<p class="eyebrow">An art oracle reading</p>
+<h1>Pull an <span style="color:var(--red)">oracle card.</span></h1>
+<p class="lede">Each card in this deck pairs one of my paintings with a message. Take a breath, ask what you need to know today, then shuffle and choose the card you're drawn to.</p>
+<div class="stack" id="stack"><div class="sc"></div><div class="sc"></div><div class="sc"></div><div class="sc"></div></div>
+<button class="btn red" id="shuffle">Shuffle the deck</button>
+</section>
+<section class="screen center" id="choose">
+<p class="eyebrow">The deck is shuffled</p>
+<h2>Choose your card</h2>
+<p class="hint">Which one is pulling at you? Tap it.</p>
+<div class="spread" id="spread"></div>
+</section>
+<section class="screen center" id="reading">
+<p class="eyebrow">Your oracle card</p>
+<div id="slot" class="oracle-card"></div>
+<div class="oracle-text" id="otext">
+<h2 id="oword" style="color:var(--red)"></h2>
+<p class="body" id="omsg" style="font-size:18px;line-height:1.7;margin:0;text-align:left"></p>
+<p class="affirm" id="oaff" style="text-align:left"></p>
+<p class="ask" id="oask"></p>
+<p class="hint" id="oart"></p>
+<div class="ctas" style="justify-content:center">
+<a class="btn red" id="obuy" target="_blank" rel="noopener">Bring this card home as a print</a>
+<a class="btn ghost" id="ostory">Read its backstory</a>
+<button class="btn ghost" id="share">Share my card</button>
+<button class="btn ghost" id="again">Pull another card</button>
+</div>
+<div class="more-quizzes"><p class="eyebrow">Try another</p><div class="also-row" id="rmore"></div></div>
+</div>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js"></script>
+<script src="js/readings.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/cards-common.js"></script>
+<script>
+{
+
+const {$,el}=MB; let card=null;
+function startShuffle(){ const s=$('stack'); s.classList.add('shuffling'); $('shuffle').disabled=true; $('shuffle').textContent='Shuffling…';
+  setTimeout(()=>{ s.classList.remove('shuffling'); $('shuffle').disabled=false; $('shuffle').textContent='Shuffle the deck'; deal(); },1700); }
+function deal(){ const sp=$('spread'); sp.innerHTML='';
+  MB.shuffle(ART).forEach((a,i)=>{ const b=el('button','pick'); b.style.animationDelay=(i*30)+'ms'; b.setAttribute('aria-label','Face-down card '+(i+1));
+    b.onclick=()=>{ b.classList.add('chosen'); sp.classList.add('done'); setTimeout(()=>reveal(a),500); }; sp.appendChild(b); });
+  MB.show('choose'); }
+function reveal(a){ card=a; const o=READINGS[a.id].oracle; const slot=$('slot'); slot.innerHTML=''; const c=MB.flipCard(a,o.word.toUpperCase()); slot.appendChild(c);
+  $('otext').classList.remove('show'); $('oword').textContent=o.word; $('omsg').textContent=o.message; $('oaff').textContent='Affirmation: “'+o.affirm+'”';
+  $('oask').textContent='Reflect: '+o.ask; $('oart').textContent='Card art: '+a.title+' by Michi Bunnies'; $('obuy').href=a.shop; $('ostory').href='index.html#art-'+a.id;
+  MB.moreQuizzes('reading-oracle.html'); MB.show('reading'); setTimeout(()=>c.classList.add('flipped'),700); setTimeout(()=>$('otext').classList.add('show'),1500); }
+$('shuffle').onclick=startShuffle;
+$('again').onclick=()=>{ MB.show('intro'); setTimeout(startShuffle,400); };
+$('share').onclick=()=>{ const o=READINGS[card.id].oracle; MB.share(`I pulled "${o.word}" from the Michi Bunnies art oracle deck: "${o.affirm}" Pull yours:`); };
+
+}
+</script>
+</body>
+</html>

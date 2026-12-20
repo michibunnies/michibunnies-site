@@ -39,7 +39,7 @@
   const box = document.getElementById('cards');
   QUIZZES.forEach(z => {
     const a = document.createElement('a'); a.className = 'card'; a.href = z.url;
-    const im = new Image(); im.src = ART_BY_ID[z.cover].img; im.alt = ''; im.loading = 'lazy';
+    const im = new Image(); im.src = z.img || ART_BY_ID[z.cover].img; im.alt = ''; im.loading = 'lazy';
     const t = document.createElement('div'); t.className = 'txt';
     const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = z.tag;
     const h = document.createElement('h3'); h.textContent = z.title;

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick the painting you love most | Michi Bunnies</title>
+<meta name="description" content="Choose your favorite Michi Bunnies painting and find out what it says about you and your style.">
+<meta property="og:title" content="Pick the painting you love most">
+<meta property="og:description" content="Choose your favorite Michi Bunnies painting and find out what it says about you and your style.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/is-it-fiction.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main class="wide">
+<section class="screen on" id="pick">
+<p class="eyebrow">Your style, revealed</p>
+<h1>Pick the painting you <span style="color:var(--red)">love most.</span></h1>
+<p class="lede">Don't overthink it. Scroll through and tap the one that makes your heart jump. We'll tell you what it says about you and your style.</p>
+<div class="choose" id="grid"></div>
+</section>
+<section class="screen result" id="result">
+<p class="eyebrow">You chose</p>
+<h1 id="rtitle"></h1>
+<img class="result-art" id="rimg" alt="">
+<p class="eyebrow">What it says about you</p>
+<h2 id="rname" style="color:var(--red)"></h2>
+<p class="body" id="rtext"></p>
+<p class="eyebrow">Your style words</p>
+<div class="tags" id="rtags"></div>
+<div class="ctas">
+<a class="btn red" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<a class="btn ghost" id="rstory">Read its backstory</a>
+<button class="btn ghost" id="share">Share my style</button>
+</div>
+<div class="more-quizzes"><p class="eyebrow">Try another</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="again">↺ Pick a different painting</button>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js"></script>
+<script src="js/readings.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/cards-common.js"></script>
+<script>
+{
+
+const {$,el}=MB;
+function grid(){ const g=$('grid'); g.innerHTML='';
+  MB.shuffle(ART).forEach((a,i)=>{ const b=el('button'); b.style.animationDelay=(i*25)+'ms'; b.setAttribute('aria-label',a.title);
+    const im=new Image(); im.src=a.img; im.alt=a.title; im.loading='lazy'; b.appendChild(im); b.onclick=()=>result(a.id); g.appendChild(b); }); }
+function result(id){ const a=ART_BY_ID[id], s=READINGS[id].style; history.replaceState(null,'','#'+id);
+  $('rtitle').textContent=a.title; $('rimg').src=a.img; $('rimg').alt=a.title+', a painting by Michi Bunnies';
+  $('rname').textContent=s.name; $('rtext').textContent=s.text;
+  const t=$('rtags'); t.innerHTML=''; s.tags.forEach(x=>t.appendChild(el('span',null,x)));
+  $('rbuy').href=a.shop; $('rstory').href='index.html#art-'+id; MB.moreQuizzes('quiz-style.html'); MB.show('result'); }
+$('share').onclick=()=>{ const id=location.hash.slice(1); MB.share(`My favorite Michi Bunnies painting is "${ART_BY_ID[id].title}", which makes my style "${READINGS[id].style.name}." What's yours?`); };
+$('again').onclick=()=>{ history.replaceState(null,'',location.pathname); grid(); MB.show('pick'); };
+grid(); const h=location.hash.slice(1); if(READINGS[h]) result(h);
+
+}
+</script>
+</body>
+</html>

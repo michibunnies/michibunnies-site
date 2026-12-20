@@ -1,0 +1,56 @@
+/* Shared styles for the card readings (tarot, oracle) and the pick-a-painting quizzes */
+.wide{max-width:1000px}
+.center{text-align:center;align-items:center}
+.hint{font-size:16px;color:var(--muted);margin:0}
+/* deck stack + shuffle */
+.stack{position:relative;width:150px;aspect-ratio:2/3;margin:18px auto 8px}
+.stack .sc{position:absolute;inset:0;background:url(../images/card-back.png) center/cover;border-radius:10px;box-shadow:0 6px 16px -8px rgba(30,23,20,.6)}
+.stack .sc:nth-child(2){transform:translate(3px,-3px)}.stack .sc:nth-child(3){transform:translate(6px,-6px)}.stack .sc:nth-child(4){transform:translate(9px,-9px)}
+.stack.shuffling .sc:nth-child(odd){animation:shufL .5s ease-in-out 3}
+.stack.shuffling .sc:nth-child(even){animation:shufR .5s ease-in-out 3;animation-delay:.12s}
+@keyframes shufL{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-95px,8px) rotate(-14deg)}}
+@keyframes shufR{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(95px,-6px) rotate(12deg)}}
+/* spread of face-down cards */
+.spread{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:10px;width:100%}
+.pick{all:unset;box-sizing:border-box;aspect-ratio:2/3;border-radius:8px;background:url(../images/card-back.png) center/cover;cursor:pointer;position:relative;box-shadow:0 6px 14px -8px rgba(30,23,20,.6);transition:transform .2s,box-shadow .2s,opacity .3s;animation:deal .4s ease backwards}
+.pick:hover,.pick:focus-visible{transform:translateY(-6px);box-shadow:0 14px 22px -10px rgba(30,23,20,.7)}
+.pick.chosen{transform:translateY(-8px);outline:3px solid #E8C478;outline-offset:2px}
+.pick .badge{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#E8C478;color:var(--ink);font:700 11px 'DM Sans',sans-serif;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.spread.done .pick:not(.chosen){opacity:.35;pointer-events:none}
+@keyframes deal{from{opacity:0;transform:translateY(-20px) scale(.9)}to{opacity:1;transform:none}}
+.counter{font-weight:700;color:var(--red);margin:0}
+/* flip cards */
+.card3d{aspect-ratio:2/3;perspective:1200px;container-type:inline-size;width:100%}
+.c-inner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.card3d.flipped .c-inner{transform:rotateY(180deg)}
+.c-back,.c-front{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(30,23,20,.7)}
+.c-back{background:url(../images/card-back.png) center/cover}
+.c-front{transform:rotateY(180deg);background:#FBF7F2;border:1px solid #E8C478;padding:6cqw;display:flex;flex-direction:column;gap:4cqw}
+.c-front img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:4px}
+.c-front .lbl{text-align:center;font-family:Fraunces,serif;font-weight:600;font-size:8cqw;line-height:1.1;color:var(--red)}
+.c-front .pos{text-align:center;font:700 5cqw 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tan)}
+/* tarot reading layout */
+.spread3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.readings{display:flex;flex-direction:column;gap:18px;width:100%}
+.rd{background:#fff;border-radius:16px;padding:20px 22px;border-left:4px solid var(--red);display:flex;gap:16px;align-items:flex-start;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+.rd.show{opacity:1;transform:none}
+.rd img{width:72px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;flex:none}
+.rd h3{margin:0 0 4px;font-family:Fraunces,serif;font-size:22px}
+.rd .pos{font:700 12px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);margin:0 0 2px}
+.rd p{margin:0;font-size:16.5px;line-height:1.6}
+.rd .links{margin-top:8px;font-size:14.5px;display:flex;gap:14px;flex-wrap:wrap}
+/* oracle */
+.oracle-card{width:min(300px,78vw)}
+.oracle-text{display:flex;flex-direction:column;gap:16px;opacity:0;transition:opacity .8s}
+.oracle-text.show{opacity:1}
+.ask{margin:0;font-size:17px;color:var(--muted);font-style:italic}
+/* pick-a-painting grids */
+.choose{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;width:100%}
+.choose button{all:unset;cursor:pointer;border-radius:10px;overflow:hidden;background:var(--soft);box-shadow:0 10px 20px -16px rgba(30,23,20,.7);transition:transform .15s,outline-color .15s;outline:3px solid transparent;outline-offset:2px;animation:deal .4s ease backwards}
+.choose button:hover,.choose button:focus-visible{transform:translateY(-4px);outline-color:var(--red)}
+.choose img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
+.bigquote{margin:0;font-family:Fraunces,serif;font-size:clamp(24px,4.6vw,34px);line-height:1.35;text-align:center;white-space:pre-line}
+.by{margin:0;text-align:center;font-weight:500;color:var(--tan)}
+@media (max-width:520px){.spread{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.spread3{gap:8px}.choose{grid-template-columns:repeat(2,minmax(0,1fr))}.rd{padding:16px}.rd img{width:56px}}

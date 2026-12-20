@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose the painting that speaks to you | Michi Bunnies</title>
+<meta name="description" content="Choose the Michi Bunnies painting that's calling to you, and receive a quote meant for you in this moment.">
+<meta property="og:title" content="Choose the painting that speaks to you">
+<meta property="og:description" content="Choose the Michi Bunnies painting that's calling to you, and receive a quote meant for you in this moment.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/somethings-coming.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main class="wide">
+<section class="screen on" id="pick">
+<p class="eyebrow">A message for this moment</p>
+<h1>Which painting is <span style="color:var(--red)">calling to you?</span></h1>
+<p class="lede">Take a breath. Look at these paintings and choose the one that speaks to you right now. It's holding a quote that's meant for you.</p>
+<div class="choose" id="grid"></div>
+<div><button class="btn ghost" id="reshuffle">Show me different paintings</button></div>
+</section>
+<section class="screen result center" id="result">
+<p class="eyebrow">The painting that called you</p>
+<h2 id="rtitle"></h2>
+<img class="result-art" id="rimg" alt="" style="max-width:360px">
+<p class="eyebrow">Your quote for right now</p>
+<p class="bigquote" id="rquote"></p>
+<p class="by" id="rby"></p>
+<p class="affirm" id="rwhy" style="text-align:left"></p>
+<div class="ctas" style="justify-content:center">
+<a class="btn red" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<a class="btn ghost" id="rstory">Read its backstory</a>
+<button class="btn ghost" id="share">Share my quote</button>
+</div>
+<div class="more-quizzes"><p class="eyebrow">Try another</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="again" style="align-self:center">↺ Choose again</button>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js"></script>
+<script src="js/readings.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/cards-common.js"></script>
+<script>
+{
+
+const {$,el}=MB;
+function grid(){ const g=$('grid'); g.innerHTML='';
+  MB.shuffle(ART).slice(0,9).forEach((a,i)=>{ const b=el('button'); b.style.animationDelay=(i*40)+'ms'; b.setAttribute('aria-label',a.title);
+    const im=new Image(); im.src=a.img; im.alt=a.title; b.appendChild(im); b.onclick=()=>result(a.id); g.appendChild(b); }); }
+function result(id){ const a=ART_BY_ID[id], q=READINGS[id].quote; history.replaceState(null,'','#'+id);
+  $('rtitle').textContent=a.title; $('rimg').src=a.img; $('rimg').alt=a.title+', a painting by Michi Bunnies';
+  $('rquote').textContent='“'+q.text.replace(/ \/ /g,'\n')+'”'; $('rby').textContent='— '+q.by; $('rwhy').textContent=q.why;
+  $('rbuy').href=a.shop; $('rstory').href='index.html#art-'+id; MB.moreQuizzes('quiz-quote.html'); MB.show('result'); }
+$('reshuffle').onclick=grid;
+$('share').onclick=()=>{ const q=READINGS[location.hash.slice(1)].quote; MB.share(`The painting that called to me gave me this: "${q.text}" — ${q.by}. Find yours:`); };
+$('again').onclick=()=>{ history.replaceState(null,'',location.pathname); grid(); MB.show('pick'); };
+grid(); const h=location.hash.slice(1); if(READINGS[h]) result(h);
+
+}
+</script>
+</body>
+</html>
