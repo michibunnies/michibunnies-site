@@ -54,3 +54,6 @@
 .bigquote{margin:0;font-family:Fraunces,serif;font-size:clamp(24px,4.6vw,34px);line-height:1.35;text-align:center;white-space:pre-line}
 .by{margin:0;text-align:center;font-weight:500;color:var(--tan)}
 @media (max-width:520px){.spread{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.spread3{gap:8px}.choose{grid-template-columns:repeat(2,minmax(0,1fr))}.rd{padding:16px}.rd img{width:56px}}
+[hidden]{display:none!important}
+.rd{text-align:left}
+.more-quizzes{width:100%;text-align:left}
