@@ -2,8 +2,8 @@
 // and shows a preview with "Share to story" / "Save image" buttons.
 window.StoryCard = (function(){
   const W=1080, H=1920;
-  const C={bg:'#0E0C10', cream:'#F4EBDD', ink:'#121010', mustard:'#E3A82B', teal:'#2E9A93', orange:'#D9602B', olive:'#7C8A3A', gold:'#E8C478'};
-  const POS=[['01','PAST','What you\'re letting go of','past',C.mustard],['02','PRESENT','What you need to hear now','present',C.orange],['03','FUTURE','What\'s coming','future',C.teal]];
+  const C={bg:'#0E0C10', cream:'#F4EBDD', ink:'#121010', mustard:'#E3A82B', teal:'#2E9A93', orange:'#D9602B', lav:'#B9A3E3', olive:'#7C8A3A', gold:'#E8C478'};
+  const POS=[['01','PAST','What you\'re letting go of','past',C.mustard],['02','PRESENT','What you need to hear now','present',C.lav],['03','FUTURE','What\'s coming','future',C.teal]];
   const load=src=>new Promise((ok,no)=>{const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=src;});
   function rr(x,y,w,h,r,ctx){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
   function wrap(ctx,text,maxW,maxLines){const words=text.split(' ');const lines=[];let line='';
@@ -40,7 +40,7 @@ window.StoryCard = (function(){
     const swirl=(x,y,r,turns,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();for(let t=0;t<=turns*Math.PI*2;t+=.08){const rr2=r*t/(turns*Math.PI*2);const px=x+Math.cos(t)*rr2,py=y+Math.sin(t)*rr2;t?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();};
     swirl(120,1690,70,2.5,'rgba(232,196,120,.35)',3);swirl(990,1300,46,2.2,'rgba(244,235,221,.25)',3);swirl(1010,960,34,2,'rgba(232,196,120,.3)',3);
     // sparkles
-    [[720,250,16,C.cream],[1000,240,12,C.gold],[70,640,14,C.gold],[1020,1080,18,C.cream],[300,1735,12,C.gold],[1010,1580,16,C.gold],[530,95,10,C.cream]].forEach(a=>star4(...a));
+    [[720,250,16,C.cream],[1000,240,12,C.gold],[70,640,14,C.gold],[1020,1080,18,C.cream],[300,1735,12,C.gold],[62,1110,14,C.gold],[530,95,10,C.cream]].forEach(a=>star4(...a));
     // tarot-card frame with corner stars
     ctx.strokeStyle='rgba(232,196,120,.6)';ctx.lineWidth=3;rr(32,32,W-64,H-64,28,ctx);ctx.stroke();
     ctx.strokeStyle='rgba(232,196,120,.25)';ctx.lineWidth=2;rr(46,46,W-92,H-92,20,ctx);ctx.stroke();
