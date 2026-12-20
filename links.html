@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="images/mark-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/newsletter.css?v=1">
+<link rel="stylesheet" href="css/newsletter.css?v=2">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#FBF7F2 radial-gradient(circle at 50% -10%,#F3D9CF 0,#FBF7F2 55%) no-repeat;color:#1E1714;font-family:'DM Sans',system-ui,sans-serif;min-height:100vh}
@@ -45,10 +45,10 @@ footer a{color:#6B5A48}
 </div>
 <div id="links"></div>
 <section class="nl" data-newsletter hidden>
-<p class="nl-eyebrow">The Bunny Letter</p>
+<p class="nl-eyebrow">Bunnies’ Buddies Mailing List</p>
 <h2>Be the first to know 💌</h2>
 <p>New paintings before anyone else, limited collection drops (and when to grab them), new quizzes and readings, and notes from my journey as an artist.</p>
-<form novalidate><input type="email" name="email_address" placeholder="Your email" autocomplete="email" aria-label="Your email address" required><button type="submit">Join</button></form>
+<form novalidate class="nl-form"><input type="text" name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" required><input type="text" name="fields[last_name]" placeholder="Last name (optional)" autocomplete="family-name" aria-label="Last name, optional"><input type="email" name="email_address" placeholder="Your email" autocomplete="email" aria-label="Your email address" required class="nl-email"><button type="submit">Join the Buddies</button></form>
 <p class="nl-msg" aria-live="polite"></p>
 <p class="fine">No spam, ever. Unsubscribe anytime.</p>
 </section>
@@ -72,6 +72,6 @@ footer a{color:#6B5A48}
   box.style.cssText='display:flex;flex-direction:column;gap:12px';
 }
 </script>
-<script src="js/newsletter.js?v=1"></script>
+<script src="js/newsletter.js?v=2"></script>
 </body>
 </html>

@@ -10,3 +10,8 @@
 .nl button:hover{background:#d0202a}
 .nl .fine{font-size:13px;color:#BFB2A3}
 .nl .nl-msg{font-weight:500;color:#E8C478;min-height:1em}
+.nl .nl-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.nl .nl-form .nl-email{grid-column:1/-1}
+.nl .nl-form button{grid-column:1/-1}
+.nl .nl-form input{flex:none;width:100%;box-sizing:border-box}
+@media (max-width:480px){.nl .nl-form{grid-template-columns:1fr}}

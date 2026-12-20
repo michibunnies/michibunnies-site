@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/quiz.css?v=3">
-<link rel="stylesheet" href="css/newsletter.css?v=1">
+<link rel="stylesheet" href="css/newsletter.css?v=2">
 </head>
 <body>
 <header>
@@ -32,10 +32,10 @@
 </section>
 <div class="cards" id="cards"></div>
 <div style="margin-top:56px"><section class="nl" data-newsletter hidden>
-<p class="nl-eyebrow">The Bunny Letter</p>
+<p class="nl-eyebrow">Bunnies’ Buddies Mailing List</p>
 <h2>Be the first to know 💌</h2>
 <p>New paintings before anyone else, limited collection drops (and when to grab them), new quizzes and readings, and notes from my journey as an artist.</p>
-<form novalidate><input type="email" name="email_address" placeholder="Your email" autocomplete="email" aria-label="Your email address" required><button type="submit">Join</button></form>
+<form novalidate class="nl-form"><input type="text" name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" required><input type="text" name="fields[last_name]" placeholder="Last name (optional)" autocomplete="family-name" aria-label="Last name, optional"><input type="email" name="email_address" placeholder="Your email" autocomplete="email" aria-label="Your email address" required class="nl-email"><button type="submit">Join the Buddies</button></form>
 <p class="nl-msg" aria-live="polite"></p>
 <p class="fine">No spam, ever. Unsubscribe anytime.</p>
 </section></div>
@@ -57,6 +57,6 @@
   });
 }
 </script>
-<script src="js/newsletter.js?v=1"></script>
+<script src="js/newsletter.js?v=2"></script>
 </body>
 </html>

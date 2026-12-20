@@ -10,7 +10,7 @@
 <meta property="og:image" content="images/michi.jpg">
 <link rel="icon" type="image/png" href="images/mark-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="css/newsletter.css?v=1">
+<link rel="stylesheet" href="css/newsletter.css?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FBF7F2}
@@ -106,10 +106,10 @@ html{scroll-behavior:smooth}img{max-width:100%}
 </section>
 
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px"><section class="nl" data-newsletter hidden>
-<p class="nl-eyebrow">The Bunny Letter</p>
+<p class="nl-eyebrow">Bunnies’ Buddies Mailing List</p>
 <h2>Be the first to know 💌</h2>
 <p>New paintings before anyone else, limited collection drops (and when to grab them), new quizzes and readings, and notes from my journey as an artist.</p>
-<form novalidate><input type="email" name="email_address" placeholder="Your email" autocomplete="email" aria-label="Your email address" required><button type="submit">Join</button></form>
+<form novalidate class="nl-form"><input type="text" name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" required><input type="text" name="fields[last_name]" placeholder="Last name (optional)" autocomplete="family-name" aria-label="Last name, optional"><input type="email" name="email_address" placeholder="Your email" autocomplete="email" aria-label="Your email address" required class="nl-email"><button type="submit">Join the Buddies</button></form>
 <p class="nl-msg" aria-live="polite"></p>
 <p class="fine">No spam, ever. Unsubscribe anytime.</p>
 </section></div>
@@ -200,6 +200,6 @@ html{scroll-behavior:smooth}img{max-width:100%}
   else if(!cm) go(0);
 }
 </script>
-<script src="js/newsletter.js?v=1"></script>
+<script src="js/newsletter.js?v=2"></script>
 </body>
 </html>
