@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which piece speaks to your essence? | Michi Bunnies</title>
+<meta name="description" content="Tell us your favorite things and find the Michi Bunnies piece that speaks to your essence.">
+<meta property="og:title" content="Which piece speaks to your essence?">
+<meta property="og:description" content="Tell us your favorite things and find the Michi Bunnies piece that speaks to your essence.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/getting-cozy-with-claude.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main>
+<section class="screen on" id="intro">
+<p class="eyebrow" id="qeyebrow"></p>
+<h1 id="qtitle"></h1>
+<p class="lede" id="qlede"></p>
+<div><button class="btn red" id="start">Find my painting</button></div>
+<div class="collage" id="collage"></div>
+</section>
+<section class="screen" id="question">
+<div class="progress"><span id="bar"></span></div>
+<span class="qcount" id="qcount"></span>
+<h2 id="qtext"></h2>
+<div class="options" id="opts"></div>
+<button class="back" id="back">← Back</button>
+</section>
+<section class="screen loading" id="loading">
+<div class="dots"><i></i><i></i><i></i></div>
+<h2 id="loadtext"></h2>
+</section>
+<section class="screen result" id="result">
+<p class="eyebrow">Your painting is</p>
+<h1 id="rtitle"></h1>
+<p class="archetype" id="rarch"></p>
+<img class="result-art" id="rimg" alt="">
+<p class="body" id="rbody"></p>
+<p class="affirm" id="raffirm"></p>
+<div class="ctas">
+<a class="btn red" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<a class="btn ghost" id="rstory">Read its backstory</a>
+<button class="btn ghost" id="share">Share my result</button>
+</div>
+<div class="also"><p class="eyebrow">Your energy also echoes</p><div class="also-row" id="ralso"></div></div>
+<div class="more-quizzes"><p class="eyebrow">Take another quiz</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="retake">↺ Take this quiz again</button>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js"></script>
+<script src="js/quizzes.js"></script>
+<script>
+window.QUIZ = {
+slug:"quiz-essence.html",
+plainTitle:"Which piece speaks to your essence?",
+eyebrow:"Your favorite things",
+title:'Which piece speaks to your <span style="color:var(--red)">essence?</span>',
+lede:"The moments you treasure, the feelings you chase, the little things that make you you. Tell us your favorites and we'll find your piece.",
+collage:["getting-cozy-with-claude","barry-on-a-mandolin","portrait-of-patty-payne","man-with-guitar"],
+loading:["Gathering your favorite things…","Feeling for your essence…","Finding your piece…"],
+questions:[
+  {q:"Your favorite moment of the day?", type:"list", opts:[
+    {e:"🔥",t:"Evening, curled up somewhere warm", s:{hearth:2}},
+    {e:"☎️",t:"Catching up with someone I love", s:{heart:2}},
+    {e:"🌤️",t:"Morning light coming through the window", s:{tender:2}},
+    {e:"🎸",t:"Golden hour with music playing", s:{music:2}},
+    {e:"🎧",t:"Late at night, just me and my thoughts", s:{solo:2}}
+  ]},
+  {q:"A sound that feels like home?", type:"list", opts:[
+    {e:"🪵",t:"A crackling fireplace", s:{hearth:2}},
+    {e:"😂",t:"My family laughing in the next room", s:{heart:2}},
+    {e:"🎻",t:"Someone practicing an instrument nearby", s:{tender:2,music:1}},
+    {e:"🥁",t:"A live band, loud enough to feel it", s:{music:2}},
+    {e:"🎵",t:"My favorite song on repeat in my headphones", s:{solo:2}}
+  ]},
+  {q:"Which feeling do you chase?", type:"word", opts:[
+    {t:"Coziness", s:{hearth:2}},
+    {t:"Belonging", s:{heart:2}},
+    {t:"Nostalgia", s:{tender:2,heart:1}},
+    {t:"Freedom", s:{music:2}},
+    {t:"Peace", s:{solo:2,hearth:1}},
+    {t:"Euphoria", s:{music:1,hearth:1}},
+    {t:"Wonder", s:{tender:1,music:1}},
+    {t:"Self-love", s:{solo:2}}
+  ]},
+  {q:"A treasured object you'd save first?", type:"list", opts:[
+    {e:"🧣",t:"My softest blanket", s:{hearth:2}},
+    {e:"🖼️",t:"An old photo of someone I love", s:{heart:2}},
+    {e:"🧸",t:"A stuffed animal from when I was little", s:{tender:2}},
+    {e:"🎟️",t:"A ticket stub from the best concert of my life", s:{music:2}},
+    {e:"📓",t:"My journal", s:{solo:2}}
+  ]},
+  {q:"What kind of art moves you most?", type:"list", opts:[
+    {e:"🛋️",t:"Intimate scenes of everyday life", s:{hearth:2}},
+    {e:"👵",t:"Portraits with a story behind them", s:{heart:2}},
+    {e:"🪟",t:"Still lifes full of quiet memories", s:{tender:2}},
+    {e:"🌈",t:"Swirling color that feels like sound", s:{music:2}},
+    {e:"✏️",t:"Honest, a little messy, straight from the diary", s:{solo:2}}
+  ]},
+  {q:"Your perfect weekend?", type:"list", opts:[
+    {e:"🍵",t:"Slow mornings, candles, and a good movie", s:{hearth:2}},
+    {e:"🍰",t:"A big family dinner or visiting my grandparents", s:{heart:2}},
+    {e:"🏡",t:"Going through old boxes and keepsakes", s:{tender:2}},
+    {e:"🎪",t:"A festival or an open mic", s:{music:2}},
+    {e:"🚶",t:"A solo date: museum, coffee, long walk", s:{solo:2}}
+  ]},
+  {q:"Pick a texture.", type:"list", opts:[
+    {e:"🧶",t:"Velvet and chunky knit", s:{hearth:2}},
+    {e:"💌",t:"Worn paper of an old love letter", s:{heart:2}},
+    {e:"🐻",t:"Soft, well-loved fur", s:{tender:2}},
+    {e:"🎼",t:"Guitar strings under my fingers", s:{music:2}},
+    {e:"🖊️",t:"Pen pressing into a fresh page", s:{solo:2}}
+  ]}
+],
+results:{
+  hearth:{art:"getting-cozy-with-claude", arch:"The Hearth",
+    body:"Your essence is warmth. Fireplace glow, soft pillows, a room that feels like a deep exhale. Getting Cozy with Claude lounges in front of the fire in rich magentas and greens, completely at ease. You make every space feel like home, and you know that slowing down is its own kind of luxury.",
+    affirm:"Rest and comfort are sacred. You deserve both."},
+  heart:{art:"portrait-of-patty-payne", arch:"The Golden Heart",
+    body:"Your essence is love that lasts. Michi painted this portrait of her Grandma Patty as a gift for her grandpa, trying to capture her radiance, light, and sweetness. That swirl of gold around her smile is what you carry too: kindness that keeps lighting up the people around you.",
+    affirm:"The love you give keeps radiating, even across lifetimes."},
+  tender:{art:"barry-on-a-mandolin", arch:"The Tender Keeper",
+    body:"Your essence lives in the little sentimental things: a well-loved teddy bear, sunlight through an old window, a mandolin waiting to be played. Barry on a Mandolin is a quiet still life full of memory and affection. You hold onto what matters, and you see the magic in ordinary moments.",
+    affirm:"Your softness keeps the sweetest memories alive."},
+  music:{art:"man-with-guitar", arch:"The Free Spirit",
+    body:"Your essence is a song. The Man with a Guitar is wrapped in swirling reds, golds, and blues that look like music made visible. You feel most yourself when you're moving, playing, singing, or lost in the crowd at a show. Life, for you, is meant to be felt out loud.",
+    affirm:"Keep playing. The world needs your music."},
+  solo:{art:"me-myself-and-i", arch:"The Solo Soul",
+    body:"Your essence is the relationship you have with yourself. Me, Myself, and I is a little pink bunny with its own handwritten reminder above: \"Cuz I got me for life.\" You know how to be your own best company, journal through the hard stuff, and come back to yourself every time.",
+    affirm:"You will always have you. That's the most beautiful thing."}
+}
+};
+
+</script>
+<script src="js/quiz-engine.js"></script>
+</body>
+</html>

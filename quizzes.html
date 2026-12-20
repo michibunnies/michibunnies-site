@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Quizzes | Michi Bunnies</title>
+<meta name="description" content="Which Michi Bunnies painting are you? Quizzes on your mood, aura, personality, and essence.">
+<meta property="og:title" content="Art Quizzes">
+<meta property="og:description" content="Which Michi Bunnies painting are you? Quizzes on your mood, aura, personality, and essence.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/rosie-and-blue.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main class="hub">
+<section style="display:flex;flex-direction:column;gap:16px;margin-bottom:36px">
+<p class="eyebrow">Art quizzes</p>
+<h1>Which painting <span style="color:var(--red)">are you?</span></h1>
+<p class="lede">Pick a quiz, answer from the gut, and meet the Michi Bunnies painting that already gets you.</p>
+</section>
+<div class="cards" id="cards"></div>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<script src="js/art.js"></script>
+<script src="js/quizzes.js"></script>
+<script>
+{
+  const box = document.getElementById('cards');
+  QUIZZES.forEach(z => {
+    const a = document.createElement('a'); a.className = 'card'; a.href = z.url;
+    const im = new Image(); im.src = ART_BY_ID[z.cover].img; im.alt = ''; im.loading = 'lazy';
+    const t = document.createElement('div'); t.className = 'txt';
+    const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = z.tag;
+    const h = document.createElement('h3'); h.textContent = z.title;
+    const p = document.createElement('p'); p.textContent = z.blurb;
+    t.append(tag, h, p); a.append(im, t); box.appendChild(a);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which painting matches your personality? | Michi Bunnies</title>
+<meta name="description" content="Answer honestly and meet your Michi Bunnies painting twin.">
+<meta property="og:title" content="Which painting matches your personality?">
+<meta property="og:description" content="Answer honestly and meet your Michi Bunnies painting twin.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/woman-with-red-cup.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main>
+<section class="screen on" id="intro">
+<p class="eyebrow" id="qeyebrow"></p>
+<h1 id="qtitle"></h1>
+<p class="lede" id="qlede"></p>
+<div><button class="btn red" id="start">Find my painting</button></div>
+<div class="collage" id="collage"></div>
+</section>
+<section class="screen" id="question">
+<div class="progress"><span id="bar"></span></div>
+<span class="qcount" id="qcount"></span>
+<h2 id="qtext"></h2>
+<div class="options" id="opts"></div>
+<button class="back" id="back">← Back</button>
+</section>
+<section class="screen loading" id="loading">
+<div class="dots"><i></i><i></i><i></i></div>
+<h2 id="loadtext"></h2>
+</section>
+<section class="screen result" id="result">
+<p class="eyebrow">Your painting is</p>
+<h1 id="rtitle"></h1>
+<p class="archetype" id="rarch"></p>
+<img class="result-art" id="rimg" alt="">
+<p class="body" id="rbody"></p>
+<p class="affirm" id="raffirm"></p>
+<div class="ctas">
+<a class="btn red" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<a class="btn ghost" id="rstory">Read its backstory</a>
+<button class="btn ghost" id="share">Share my result</button>
+</div>
+<div class="also"><p class="eyebrow">Your energy also echoes</p><div class="also-row" id="ralso"></div></div>
+<div class="more-quizzes"><p class="eyebrow">Take another quiz</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="retake">↺ Take this quiz again</button>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js"></script>
+<script src="js/quizzes.js"></script>
+<script>
+window.QUIZ = {
+slug:"quiz-personality.html",
+plainTitle:"Which painting matches your personality?",
+eyebrow:"A personality quiz",
+title:'Which painting matches your <span style="color:var(--red)">personality?</span>',
+lede:"How you think, how you love, how you show up at the party. Answer honestly and meet your painting twin.",
+collage:["woman-with-red-cup","dante-playing-games","trench","blue-boy"],
+loading:["Studying your vibe…","Consulting the paintings…","Finding your twin…"],
+questions:[
+  {q:"Your friends would describe you as…", type:"list", opts:[
+    {e:"🎨",t:"Intense, creative, a little dramatic", s:{artist:2}},
+    {e:"👀",t:"Thoughtful. You notice everything.", s:{observer:2}},
+    {e:"🍷",t:"An old soul with great taste", s:{oldsoul:2}},
+    {e:"🃏",t:"Mischievous and a little spooky", s:{mystic:2}},
+    {e:"😎",t:"Chill. Nothing rattles you.", s:{cool:2}}
+  ]},
+  {q:"At a party, you're usually…", type:"list", opts:[
+    {e:"🗣️",t:"Deep in a passionate debate about art", s:{artist:2,oldsoul:1}},
+    {e:"🪴",t:"In the corner, people-watching", s:{observer:2}},
+    {e:"🥂",t:"Hosting. Candles lit, playlist perfect.", s:{oldsoul:2}},
+    {e:"🔮",t:"Reading someone's palm in the kitchen", s:{mystic:2}},
+    {e:"🌙",t:"Out on the balcony with one good friend", s:{cool:2,observer:1}}
+  ]},
+  {q:"Pick a word that sounds like you.", type:"word", opts:[
+    {t:"Passionate", s:{artist:2}},
+    {t:"Perceptive", s:{observer:2}},
+    {t:"Refined", s:{oldsoul:2}},
+    {t:"Curious", s:{mystic:2}},
+    {t:"Effortless", s:{cool:2}},
+    {t:"Bold", s:{artist:1,mystic:1}},
+    {t:"Quiet", s:{observer:1,cool:1}},
+    {t:"Wise", s:{oldsoul:1,observer:1}}
+  ]},
+  {q:"How do you make big decisions?", type:"list", opts:[
+    {e:"💥",t:"With my heart, immediately", s:{artist:2}},
+    {e:"📝",t:"I think it through from every angle", s:{observer:2}},
+    {e:"⏳",t:"Slowly. I trust what's stood the test of time.", s:{oldsoul:2}},
+    {e:"🌀",t:"I ask the universe for a sign", s:{mystic:2}},
+    {e:"🤷",t:"I go with the flow. It'll work out.", s:{cool:2}}
+  ]},
+  {q:"Your texting style?", type:"list", opts:[
+    {e:"📣",t:"Twelve messages in a row, all caps", s:{artist:2}},
+    {e:"✍️",t:"One long, thoughtful paragraph", s:{observer:2}},
+    {e:"📞",t:"I'd rather just call", s:{oldsoul:2}},
+    {e:"👻",t:"Memes, voice notes, and random 3am thoughts", s:{mystic:2}},
+    {e:"👍",t:"\"k\" (but I mean it nicely)", s:{cool:2}}
+  ]},
+  {q:"Your secret flaw?", type:"list", opts:[
+    {e:"🌋",t:"I feel everything a little too loudly", s:{artist:2}},
+    {e:"🤐",t:"I overthink what I didn't say", s:{observer:2}},
+    {e:"🎻",t:"I'm convinced I was born in the wrong decade", s:{oldsoul:2}},
+    {e:"🐒",t:"I can't resist stirring up a little trouble", s:{mystic:2}},
+    {e:"🛋️",t:"I'm so relaxed I'm sometimes late", s:{cool:2}}
+  ]},
+  {q:"Pick a superpower.", type:"list", opts:[
+    {e:"🖌️",t:"Turning any feeling into art", s:{artist:2}},
+    {e:"🧠",t:"Reading people's true thoughts", s:{observer:2}},
+    {e:"🕰️",t:"Traveling back in time", s:{oldsoul:2}},
+    {e:"👁️",t:"Talking to spirits", s:{mystic:2}},
+    {e:"🧊",t:"Staying calm in literally any situation", s:{cool:2}}
+  ]}
+],
+results:{
+  artist:{art:"trench", arch:"The Passionate Creative",
+    body:"You feel big, love hard, and turn it all into something. Trench is loud plaid and pink paint, painted with a gaze that's equal parts tender and intense. That's you: a creative soul who can't do anything halfway, and the world is more colorful for it.",
+    affirm:"Your intensity is your art. Never water it down."},
+  observer:{art:"blue-boy", arch:"The Quiet Observer",
+    body:"You're the one who notices. While everyone else is talking, you're reading the room, catching the little things nobody else sees. Blue Boy looks off to the side, thoughtful and a little guarded, painted in reds and blues that hint at a lot going on underneath. Still waters, deep feelings.",
+    affirm:"Your quiet is full of wisdom. Let people come closer."},
+  oldsoul:{art:"woman-with-red-cup", arch:"The Old Soul",
+    body:"Glass of red in hand, a knowing look over the collar: you have taste, depth, and a calm sense of who you are. Woman with Red Cup has the glow of a halo behind her and the patience of someone who's lived a few lifetimes. You value the timeless things, and people trust your judgment.",
+    affirm:"You don't chase trends. You become the classic."},
+  mystic:{art:"dante-playing-games", arch:"The Mischievous Mystic",
+    body:"Curious, playful, and a little bit spooky: you're a lemur with a hand on the Ouija board. Dante Playing Games invites everyone on a journey into the wild, magical world of spirits, and so do you. You make life feel like an adventure, with just the right amount of trouble.",
+    affirm:"Stay curious. The magic is real when you're around."},
+  cool:{art:"smoke-and-lines", arch:"The Effortlessly Cool One",
+    body:"Eyes half closed, totally unbothered, sketched in a few confident lines. Smoke and Lines is all ease and attitude, and so are you. You don't need to prove anything. You're low-key, easy to be around, and somehow always the coolest person in the room without trying.",
+    affirm:"Your calm is a superpower. Keep your peace."}
+}
+};
+
+</script>
+<script src="js/quiz-engine.js"></script>
+</body>
+</html>

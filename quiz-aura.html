@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which painting captures your aura? | Michi Bunnies</title>
+<meta name="description" content="Find the Michi Bunnies painting that holds your energy.">
+<meta property="og:title" content="Which painting captures your aura?">
+<meta property="og:description" content="Find the Michi Bunnies painting that holds your energy.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/rosie-and-blue.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main>
+<section class="screen on" id="intro">
+<p class="eyebrow" id="qeyebrow"></p>
+<h1 id="qtitle"></h1>
+<p class="lede" id="qlede"></p>
+<div><button class="btn red" id="start">Find my painting</button></div>
+<div class="collage" id="collage"></div>
+</section>
+<section class="screen" id="question">
+<div class="progress"><span id="bar"></span></div>
+<span class="qcount" id="qcount"></span>
+<h2 id="qtext"></h2>
+<div class="options" id="opts"></div>
+<button class="back" id="back">← Back</button>
+</section>
+<section class="screen loading" id="loading">
+<div class="dots"><i></i><i></i><i></i></div>
+<h2 id="loadtext"></h2>
+</section>
+<section class="screen result" id="result">
+<p class="eyebrow">Your painting is</p>
+<h1 id="rtitle"></h1>
+<p class="archetype" id="rarch"></p>
+<img class="result-art" id="rimg" alt="">
+<p class="body" id="rbody"></p>
+<p class="affirm" id="raffirm"></p>
+<div class="ctas">
+<a class="btn red" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<a class="btn ghost" id="rstory">Read its backstory</a>
+<button class="btn ghost" id="share">Share my result</button>
+</div>
+<div class="also"><p class="eyebrow">Your energy also echoes</p><div class="also-row" id="ralso"></div></div>
+<div class="more-quizzes"><p class="eyebrow">Take another quiz</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="retake">↺ Take this quiz again</button>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js"></script>
+<script src="js/quizzes.js"></script>
+<script>
+window.QUIZ = {
+slug:"quiz-aura.html",
+plainTitle:"Which painting captures your aura?",
+eyebrow:"An energy reading, in paint",
+title:'Which painting captures your <span style="color:var(--red)">aura?</span>',
+lede:"Everyone gives off a color. Answer from the gut, and we'll show you the Michi Bunnies painting that holds your energy.",
+collage:["rosie-and-blue","is-it-fiction","somethings-coming","wont-bite"],
+loading:["Sensing your energy…","Reading your colors…","Tuning into your aura…"],
+questions:[
+  {q:"You walk into a room. What do people feel first?", type:"list", opts:[
+    {e:"⚡",t:"A jolt. I'm hard to ignore.", s:{magenta:2,wind:1}},
+    {e:"🌬️",t:"Fresh air. Like a window just opened.", s:{wind:2,rainbow:1}},
+    {e:"🔮",t:"Like I already know something about them.", s:{orb:2,violet:1}},
+    {e:"🌙",t:"Mystery. They want to know my story.", s:{violet:2}},
+    {e:"🌈",t:"Calm. People relax around me.", s:{rainbow:2,orb:1}}
+  ]},
+  {q:"Which colors feel like your energy?", type:"swatch", opts:[
+    {t:"Electric", c:["#C2185B","#1FB5A8","#F2C14E","#7A1E3A"], s:{magenta:2}},
+    {t:"Windswept", c:["#D9A435","#2F7F7A","#6B4C8A","#E9B9A5"], s:{wind:2}},
+    {t:"Golden glow", c:["#F4C542","#3EB8C9","#E8636B","#2E8B57"], s:{orb:2,magenta:1}},
+    {t:"Twilight", c:["#3B2A7A","#6A4FB3","#1F6F78","#B05A9B"], s:{violet:2}},
+    {t:"Watercolor", c:["#B39DDB","#81C784","#FFD54F","#F8BBD0"], s:{rainbow:2}},
+    {t:"Sunset fire", c:["#E8636B","#F4C542","#C2185B","#1FB5A8"], s:{magenta:1,orb:1}}
+  ]},
+  {q:"Pick the word that hums.", type:"word", opts:[
+    {t:"Magnetic", s:{magenta:2}},
+    {t:"Untamed", s:{wind:2}},
+    {t:"Intuitive", s:{orb:2}},
+    {t:"Mysterious", s:{violet:2}},
+    {t:"Harmony", s:{rainbow:2}},
+    {t:"Electric", s:{magenta:1,wind:1}},
+    {t:"Dreamy", s:{violet:1,rainbow:1}},
+    {t:"Glowing", s:{orb:1,rainbow:1}}
+  ]},
+  {q:"Your energy is most like…", type:"list", opts:[
+    {e:"🌩️",t:"Lightning: sudden and bright", s:{magenta:2}},
+    {e:"🍃",t:"Wind: always moving, can't be held", s:{wind:2}},
+    {e:"🌅",t:"Sunrise: warm and knowing", s:{orb:2}},
+    {e:"🌌",t:"Moonlight: quiet and otherworldly", s:{violet:2}},
+    {e:"🌦️",t:"A rainbow after rain: soft and healing", s:{rainbow:2}}
+  ]},
+  {q:"Pick a crystal.", type:"list", opts:[
+    {e:"❤️",t:"Garnet, for passion", s:{magenta:2}},
+    {e:"🐯",t:"Tiger's eye, for courage", s:{wind:2}},
+    {e:"✨",t:"Citrine, for light and manifesting", s:{orb:2}},
+    {e:"💜",t:"Amethyst, for intuition and dreams", s:{violet:2}},
+    {e:"🩷",t:"Rose quartz, for gentle love", s:{rainbow:2}}
+  ]},
+  {q:"Friends come to you when they need…", type:"list", opts:[
+    {e:"🔥",t:"A hype person. I light them up.", s:{magenta:2}},
+    {e:"🚗",t:"An adventure. Let's just go.", s:{wind:2}},
+    {e:"🧭",t:"Guidance. I can feel what's coming.", s:{orb:2}},
+    {e:"🕯️",t:"Deep talks about the big questions.", s:{violet:2}},
+    {e:"🫖",t:"Comfort. I'm their soft place to land.", s:{rainbow:2}}
+  ]},
+  {q:"Your ideal night under the stars?", type:"list", opts:[
+    {e:"💃",t:"Dancing until the lights come up", s:{magenta:2}},
+    {e:"🛣️",t:"A night drive with the windows down", s:{wind:2}},
+    {e:"🌠",t:"Making wishes and setting intentions", s:{orb:2}},
+    {e:"🃏",t:"Tarot cards and journaling by the moon", s:{violet:2}},
+    {e:"🎶",t:"Music and paint with my favorite people", s:{rainbow:2}}
+  ]}
+],
+results:{
+  magenta:{art:"rosie-and-blue", arch:"The Electric Aura",
+    body:"Your energy is bright pink lightning with flashes of teal. You are magnetic, bold, and impossible to ignore. Rosie and Blue is painted in fast, confident strokes that refuse to blend quietly into the background, just like you. Your aura says: I'm here, and I'm fully alive.",
+    affirm:"Your light was never too much. It was always meant to be seen."},
+  wind:{art:"wont-bite", arch:"The Windswept Aura",
+    body:"Your aura moves. It's gold and teal and a little untamed, like hair caught in a gust of wind. You're free-spirited and adventurous, and you never quite stay in one place. Won't Bite catches that motion perfectly: a face half hidden in swirling color, looking at the world with curiosity.",
+    affirm:"You don't have to stay still to be grounded."},
+  orb:{art:"somethings-coming", arch:"The Golden Orb Aura",
+    body:"You feel things before they happen. Your aura is warm gold, the color Michi uses for being guided by a higher wisdom. Something's Coming was painted after a night of sensing a shift that hadn't happened yet, with a glowing orb of energy at its heart. You are that orb: intuitive, radiant, and always a step ahead.",
+    affirm:"Trust the knowing. It has never led you wrong."},
+  violet:{art:"is-it-fiction", arch:"The Twilight Aura",
+    body:"Your aura is violet and indigo, the colors of the hour between day and dream. You're introspective, mysterious, and part of you always seems to live in another world. Is It Fiction? shows a quiet figure stepping out of a swirl of deep purples and blues. Real or imagined? With you, it's a little of both.",
+    affirm:"Your inner world is real, and it's beautiful there."},
+  rainbow:{art:"a-man-and-a-mandolin", arch:"The Watercolor Aura",
+    body:"Your aura is soft and blended, every color in gentle harmony. People feel calmer around you without knowing why. A Man and a Mandolin is painted in loose watercolor rainbows that flow around the music, and that's your energy: soothing, creative, and quietly healing.",
+    affirm:"Your gentleness is a gift you give the whole room."}
+}
+};
+
+</script>
+<script src="js/quiz-engine.js"></script>
+</body>
+</html>

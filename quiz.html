@@ -3,95 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which Painting Is On Your Wavelength? | Michi Bunnies</title>
-<meta name="description" content="Tell us where you're at emotionally and we'll pair you with the Michi Bunnies painting that already gets you.">
-<meta property="og:title" content="Which Painting Is On Your Wavelength?">
-<meta property="og:description" content="A 2-minute quiz. Tell us where you're at. We'll pair you with the painting that already gets you.">
-<meta property="og:image" content="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/into-the-unknown-michi-bunnies.jpg">
+<title>Which painting is on your wavelength? | Michi Bunnies</title>
+<meta name="description" content="Tell us where you're at and we'll pair you with the Michi Bunnies painting that already gets you.">
+<meta property="og:title" content="Which painting is on your wavelength?">
+<meta property="og:description" content="Tell us where you're at and we'll pair you with the Michi Bunnies painting that already gets you.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/into-the-unknown.jpg">
 <link rel="icon" type="image/png" href="images/mark-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#1E1714;--cream:#FBF7F2;--red:#B5121B;--tan:#8C6A3C;--line:#DCCFBF;--soft:#EFE6DA;--muted:#4A3D33}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}
-a{color:var(--ink)}a:hover{color:var(--red)}
-img{max-width:100%;display:block}
-header{max-width:1100px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-header nav{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center}
-.navlink{text-decoration:none;font-weight:500;padding:10px 2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:700 16px 'DM Sans',sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:var(--ink);color:#fff}
-.btn.red{background:var(--red);border-color:var(--red)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn:hover{color:#fff;opacity:.92}.btn.ghost:hover{color:var(--red);border-color:var(--red)}
-main{max-width:760px;margin:0 auto;padding:16px 24px 96px}
-.eyebrow{margin:0;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tan)}
-h1,h2{font-family:Fraunces,serif;font-weight:600;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(40px,7vw,68px);line-height:1.04}
-h2{font-size:clamp(28px,5vw,40px);line-height:1.12}
-.lede{font-size:19px;line-height:1.6;color:var(--muted);margin:0}
-.screen{display:none;flex-direction:column;gap:24px;animation:in .45s ease}
-.screen.on{display:flex}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.collage{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
-.collage img{aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--soft)}
-.collage img:nth-child(even){transform:translateY(14px)}
-.progress{height:6px;background:var(--soft);border-radius:99px;overflow:hidden}
-.progress span{display:block;height:100%;background:var(--red);width:0;transition:width .4s ease}
-.qcount{font-size:14px;font-weight:500;color:var(--tan)}
-.options{display:grid;gap:12px}
-.options.grid{grid-template-columns:repeat(2,1fr)}
-.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 20px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:17px;line-height:1.4;transition:border-color .15s,transform .15s}
-.opt:hover,.opt:focus-visible{border-color:var(--ink);transform:translateY(-2px)}
-.opt.picked{border-color:var(--red);background:#FFF5F3}
-.opt .emoji{font-size:24px;flex:none}
-.opt.word{justify-content:center;font-family:Fraunces,serif;font-size:22px;font-style:italic;padding:22px 12px;text-align:center}
-.opt.swatch{flex-direction:column;align-items:stretch;padding:12px;gap:10px;font-size:15px;font-weight:500;text-align:center}
-.chips{display:flex;height:64px;border-radius:8px;overflow:hidden}
-.chips i{flex:1}
-.back{all:unset;cursor:pointer;font-weight:500;font-size:15px;color:var(--muted);align-self:flex-start;padding:8px 0}
-.back:hover{color:var(--red)}
-.loading{align-items:center;text-align:center;padding:80px 0}
-.dots{display:flex;gap:10px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--red);animation:b 1s infinite ease-in-out}
-.dots i:nth-child(2){background:var(--tan);animation-delay:.15s}.dots i:nth-child(3){background:var(--ink);animation-delay:.3s}
-@keyframes b{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-12px);opacity:1}}
-.result-art{width:100%;max-width:520px;margin:0 auto;border-radius:6px;box-shadow:0 24px 60px -24px rgba(30,23,20,.45)}
-.archetype{font-family:Fraunces,serif;font-style:italic;font-size:22px;color:var(--red);margin:0}
-.result p.body{font-size:18px;line-height:1.7;margin:0}
-.affirm{margin:0;padding:20px 24px;border-left:4px solid var(--red);background:#fff;border-radius:0 12px 12px 0;font-family:Fraunces,serif;font-size:20px;line-height:1.5}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.also{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-direction:column;gap:14px}
-.also-row{display:flex;gap:14px}
-.also-row a{flex:1;text-decoration:none;font-family:Fraunces,serif;font-size:16px;display:flex;flex-direction:column;gap:8px}
-.also-row img{aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--soft)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none}
-.toast.on{opacity:1}
-footer{background:var(--ink);color:#E8DDD0;text-align:center;padding:28px;font-size:15px}
-footer a{color:#E8DDD0}
-@media (max-width:520px){.options.grid{grid-template-columns:1fr 1fr}.opt{padding:16px}.opt.word{font-size:19px}.collage{grid-template-columns:repeat(4,1fr);gap:6px}}
-</style>
+<link rel="stylesheet" href="css/quiz.css">
 </head>
 <body>
 <header>
 <a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
 <nav aria-label="Main">
 <a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
 <a class="navlink" href="index.html#about">About</a>
 <a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
 </nav>
 </header>
-
 <main>
-<!-- INTRO -->
 <section class="screen on" id="intro">
-<p class="eyebrow">A 2-minute quiz</p>
-<h1>Which painting is on your <span style="color:var(--red)">wavelength?</span></h1>
-<p class="lede">Tell us where you're at, emotionally, spiritually, honestly. We'll pair you with the Michi Bunnies painting that already gets you.</p>
+<p class="eyebrow" id="qeyebrow"></p>
+<h1 id="qtitle"></h1>
+<p class="lede" id="qlede"></p>
 <div><button class="btn red" id="start">Find my painting</button></div>
 <div class="collage" id="collage"></div>
 </section>
-
-<!-- QUESTION -->
 <section class="screen" id="question">
 <div class="progress"><span id="bar"></span></div>
 <span class="qcount" id="qcount"></span>
@@ -99,16 +38,12 @@ footer a{color:#E8DDD0}
 <div class="options" id="opts"></div>
 <button class="back" id="back">← Back</button>
 </section>
-
-<!-- LOADING -->
 <section class="screen loading" id="loading">
 <div class="dots"><i></i><i></i><i></i></div>
-<h2 id="loadtext">Reading your energy…</h2>
+<h2 id="loadtext"></h2>
 </section>
-
-<!-- RESULT -->
 <section class="screen result" id="result">
-<p class="eyebrow">The painting on your wavelength is</p>
+<p class="eyebrow">Your painting is</p>
 <h1 id="rtitle"></h1>
 <p class="archetype" id="rarch"></p>
 <img class="result-art" id="rimg" alt="">
@@ -116,61 +51,26 @@ footer a{color:#E8DDD0}
 <p class="affirm" id="raffirm"></p>
 <div class="ctas">
 <a class="btn red" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<a class="btn ghost" id="rstory">Read its backstory</a>
 <button class="btn ghost" id="share">Share my result</button>
 </div>
-<div class="also">
-<p class="eyebrow">Your energy also echoes</p>
-<div class="also-row" id="ralso"></div>
-</div>
-<button class="back" id="retake">↺ Take the quiz again</button>
+<div class="also"><p class="eyebrow">Your energy also echoes</p><div class="also-row" id="ralso"></div></div>
+<div class="more-quizzes"><p class="eyebrow">Take another quiz</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="retake">↺ Take this quiz again</button>
 </section>
 </main>
-
-<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
 <div class="toast" id="toast">Link copied</div>
-
+<script src="js/art.js"></script>
+<script src="js/quizzes.js"></script>
 <script>
-const IMG = s => `https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/${s}.jpg`;
-const SHOP = s => `https://fineartamerica.com/featured/${s}.html`;
-
-// ---- The paintings people can be matched with ----
-const ART = {
-  fire: {title:"An Empty Fire", img:"an-empty-fire-michelle-payne", shop:"an-empty-fire-michelle-payne",
-    arch:"The Ember That Won't Go Out",
-    body:"You've been giving and giving, and the flames are lower than they used to be. But look closer: there's still heat in you, still color under the tired. This painting holds that exact feeling, worn out and still glowing. It doesn't ask you to blaze. It just reminds you the fire is yours.",
-    affirm:"Rest is not quitting. The embers are enough to start again."},
-  unknown: {title:"Into the Unknown", img:"into-the-unknown-michi-bunnies", shop:"into-the-unknown-michi-bunnies",
-    arch:"The Leap",
-    body:"You're standing at the edge of a new chapter, and every color is swirling at once: excitement, nerves, possibility. This painting is pure motion, a face dissolving into something it hasn't become yet. It belongs to people brave enough to not know what's next.",
-    affirm:"You don't need the whole map. You just need the next brushstroke."},
-  grief: {title:"Grief and Relief", img:"grief-and-relief-michelle-payne", shop:"grief-and-relief-michelle-payne",
-    arch:"The Exhale",
-    body:"Something ended, or is ending, and you're holding two feelings at once: the ache of letting go and the quiet lightness that comes after. This painting lives right in that space. It's proof that both can be true, and that you're allowed to feel all of it.",
-    affirm:"Letting go is its own kind of love."},
-  soft: {title:"Soft and Intense", img:"soft-and-intense-michi-bunnies", shop:"soft-and-intense-michi-bunnies",
-    arch:"The Tender Storm",
-    body:"You feel everything, deeply and all the way through, and you've stopped apologizing for it. Golden, warm, and a little wild, this painting is for the sensitive ones who are also fierce. Your softness is not weakness. It's the most intense thing about you.",
-    affirm:"Feeling deeply is a superpower, not a flaw."},
-  lake: {title:"Childhood Lake", img:"childhood-lake-michi-bunnies", shop:"childhood-lake-michi-bunnies",
-    arch:"The Homecoming",
-    body:"Your soul is asking for simple things right now: water, sunshine, slowness, the version of you who didn't overthink. Bright and peaceful, this painting is a little portal back to that place. It's for anyone craving a return to what feels like home.",
-    affirm:"Peace isn't somewhere you have to earn your way to. You can go back anytime."},
-  scream: {title:"Screaming at the Golden Gate Bridge", img:"screaming-at-the-golden-gate-bridge-michelle-payne", shop:"screaming-at-the-golden-gate-bridge-michi-bunnies",
-    arch:"The Pressure Valve",
-    body:"Honestly? You need to let it out. There's a lot going on, and you've been holding it in with a polite smile. This painting is the scream you haven't screamed yet, dramatic, swirling, and a little bit funny. Sometimes the most healing thing is admitting it's all a lot.",
-    affirm:"You're allowed to be too much. Let it out, then laugh about it."},
-  outcome: {title:"Focus on the Outcome", img:"focus-on-the-outcome-michi-bunnies", shop:"focus-on-the-outcome-michi-bunnies",
-    arch:"The Visionary",
-    body:"You're in your building era. There's a vision in your head and you're stepping toward it, even when it's hard. Vivid and steady-eyed, this painting is for the dreamers who are actually doing it, the ones who keep their gaze on what they're creating.",
-    affirm:"What you're building is already on its way to you."},
-  hearts: {title:"Game of Hearts", img:"game-of-hearts-michi-bunnies", shop:"game-of-hearts-michi-bunnies",
-    arch:"The Open Heart",
-    body:"Love is on your mind, whether you're falling, longing, healing, or wondering. Your heart is playing a game it doesn't fully know the rules to, and you're in it anyway. Deep blues and flashes of red, this painting is for the romantics who keep showing up.",
-    affirm:"An open heart is always a winning hand."}
-};
-
-// ---- Questions. Each option gives points to one or two paintings (2 = strong, 1 = lighter) ----
-const QS = [
+window.QUIZ = {
+slug:"quiz.html",
+plainTitle:"Which painting is on your wavelength?",
+title:'Which painting is on your <span style="color:var(--red)">wavelength?</span>',
+lede:"Tell us where you're at, emotionally, spiritually, honestly. We'll pair you with the Michi Bunnies painting that already gets you.",
+collage:["into-the-unknown","soft-and-intense","an-empty-fire","focus-on-the-outcome"],
+questions:[
   {q:"Okay, real talk. How are you actually feeling lately?", type:"list", opts:[
     {e:"🔥",t:"Tired. Running on fumes but still going.", s:{fire:2,scream:1}},
     {e:"🌀",t:"Excited and nervous, everything's shifting.", s:{unknown:2,outcome:1}},
@@ -230,75 +130,35 @@ const QS = [
     {e:"🌪️",t:"Winds of change, hold onto your hat", s:{unknown:2,scream:1}},
     {e:"☀️",t:"Clear skies, I can see for miles", s:{outcome:2,lake:1}}
   ]}
-];
-
-const $ = id => document.getElementById(id);
-let i = 0, answers = [];
-
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
-
-// intro collage
-["into-the-unknown-michi-bunnies","soft-and-intense-michi-bunnies","an-empty-fire-michelle-payne","focus-on-the-outcome-michi-bunnies"]
-  .forEach(s=>{const im=new Image();im.src=IMG(s);im.alt="";im.loading="lazy";$('collage').appendChild(im);});
-
-function render(){
-  const Q = QS[i];
-  $('bar').style.width = (i/QS.length*100)+'%';
-  $('qcount').textContent = `Question ${i+1} of ${QS.length}`;
-  $('qtext').textContent = Q.q;
-  $('back').style.visibility = i ? 'visible' : 'hidden';
-  const box = $('opts'); box.innerHTML = '';
-  box.className = 'options' + (Q.type==='list' ? '' : ' grid');
-  Q.opts.forEach((o,k)=>{
-    const b = document.createElement('button');
-    b.className = 'opt' + (Q.type==='word'?' word':'') + (Q.type==='swatch'?' swatch':'');
-    if(Q.type==='swatch') b.innerHTML = `<span class="chips">${o.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${o.t}`;
-    else if(Q.type==='word') b.textContent = o.t;
-    else b.innerHTML = `<span class="emoji">${o.e}</span><span>${o.t}</span>`;
-    if(answers[i]===k) b.classList.add('picked');
-    b.onclick = ()=>{answers[i]=k;b.classList.add('picked');setTimeout(next,260);};
-    box.appendChild(b);
-  });
+],
+results:{
+  fire: {art:"an-empty-fire", arch:"The Ember That Won't Go Out",
+    body:"You've been giving and giving, and the flames are lower than they used to be. But look closer: there's still heat in you, still color under the tired. This painting holds that exact feeling, worn out and still glowing. It doesn't ask you to blaze. It just reminds you the fire is yours.",
+    affirm:"Rest is not quitting. The embers are enough to start again."},
+  unknown: {art:"into-the-unknown", arch:"The Leap",
+    body:"You're standing at the edge of a new chapter, and every color is swirling at once: excitement, nerves, possibility. This painting is pure motion, a face dissolving into something it hasn't become yet. It belongs to people brave enough to not know what's next.",
+    affirm:"You don't need the whole map. You just need the next brushstroke."},
+  grief: {art:"grief-and-relief", arch:"The Exhale",
+    body:"Something ended, or is ending, and you're holding two feelings at once: the ache of letting go and the quiet lightness that comes after. This painting lives right in that space. It's proof that both can be true, and that you're allowed to feel all of it.",
+    affirm:"Letting go is its own kind of love."},
+  soft: {art:"soft-and-intense", arch:"The Tender Storm",
+    body:"You feel everything, deeply and all the way through, and you've stopped apologizing for it. Golden, warm, and a little wild, this painting is for the sensitive ones who are also fierce. Your softness is not weakness. It's the most intense thing about you.",
+    affirm:"Feeling deeply is a superpower, not a flaw."},
+  lake: {art:"childhood-lake", arch:"The Homecoming",
+    body:"Your soul is asking for simple things right now: water, sunshine, slowness, the version of you who didn't overthink. Bright and peaceful, this painting is a little portal back to that place. It's for anyone craving a return to what feels like home.",
+    affirm:"Peace isn't somewhere you have to earn your way to. You can go back anytime."},
+  scream: {art:"screaming-at-the-golden-gate-bridge", arch:"The Pressure Valve",
+    body:"Honestly? You need to let it out. There's a lot going on, and you've been holding it in with a polite smile. This painting is the scream you haven't screamed yet, dramatic, swirling, and a little bit funny. Sometimes the most healing thing is admitting it's all a lot.",
+    affirm:"You're allowed to be too much. Let it out, then laugh about it."},
+  outcome: {art:"focus-on-the-outcome", arch:"The Visionary",
+    body:"You're in your building era. There's a vision in your head and you're stepping toward it, even when it's hard. Vivid and steady-eyed, this painting is for the dreamers who are actually doing it, the ones who keep their gaze on what they're creating.",
+    affirm:"What you're building is already on its way to you."},
+  hearts: {art:"game-of-hearts", arch:"The Open Heart",
+    body:"Love is on your mind, whether you're falling, longing, healing, or wondering. Your heart is playing a game it doesn't fully know the rules to, and you're in it anyway. Deep blues and flashes of red, this painting is for the romantics who keep showing up.",
+    affirm:"An open heart is always a winning hand."}
 }
-function next(){ i++; if(i<QS.length){render();} else finish(); }
-
-function finish(){
-  const score = Object.fromEntries(Object.keys(ART).map(k=>[k,0]));
-  answers.forEach((k,q)=>{for(const [a,p] of Object.entries(QS[q].opts[k].s)) score[a]+=p;});
-  const ranked = Object.keys(score).sort((a,b)=>score[b]-score[a] || Math.random()-.5);
-  show('loading');
-  const lines=["Reading your energy…","Mixing your colors…","Finding your painting…"];let n=0;
-  const t=setInterval(()=>{$('loadtext').textContent=lines[++n%lines.length];},700);
-  setTimeout(()=>{clearInterval(t);showResult(ranked[0],ranked.slice(1,3));history.replaceState(null,'','#'+ranked[0]);},2100);
-}
-
-function showResult(key, also){
-  const a = ART[key];
-  $('rtitle').textContent = a.title;
-  $('rarch').textContent = a.arch;
-  $('rimg').src = IMG(a.img); $('rimg').alt = `${a.title}, a painting by Michi Bunnies`;
-  $('rbody').textContent = a.body;
-  $('raffirm').textContent = '“'+a.affirm+'”';
-  $('rbuy').href = SHOP(a.shop);
-  if(!also) also = Object.keys(ART).filter(k=>k!==key).sort(()=>Math.random()-.5).slice(0,2);
-  $('ralso').innerHTML = also.map(k=>`<a href="${SHOP(ART[k].shop)}" target="_blank" rel="noopener"><img src="${IMG(ART[k].img)}" alt="" loading="lazy">${ART[k].title}</a>`).join('');
-  show('result');
-}
-
-$('start').onclick = ()=>{i=0;answers=[];render();show('question');};
-$('back').onclick = ()=>{if(i>0){i--;render();}};
-$('retake').onclick = ()=>{history.replaceState(null,'',location.pathname);i=0;answers=[];render();show('question');};
-$('share').onclick = async ()=>{
-  const key = location.hash.slice(1), a = ART[key];
-  const text = `I got "${a.title}" (${a.arch}) on the Michi Bunnies wavelength quiz. Which painting are you?`;
-  const url = location.href;
-  try{ if(navigator.share){await navigator.share({title:'Which painting is on your wavelength?',text,url});return;} }catch(e){return;}
-  try{ await navigator.clipboard.writeText(text+' '+url); }catch(e){}
-  $('toast').classList.add('on'); setTimeout(()=>$('toast').classList.remove('on'),1800);
 };
-
-// open straight to a shared result
-const h = location.hash.slice(1); if(ART[h]) showResult(h);
 </script>
+<script src="js/quiz-engine.js"></script>
 </body>
 </html>
