@@ -11,7 +11,7 @@ window.StoryCard = (function(){
     if(line)lines.push(line);
     if(lines.length>maxLines){const keep=lines.slice(0,maxLines);let last=keep[maxLines-1];while(ctx.measureText(last+'…').width>maxW)last=last.replace(/\s*\S+$/,'');keep[maxLines-1]=last.replace(/[,;:]$/,'')+'…';return keep;}
     return lines;}
-  function brief(t){const m=t.match(/^.*?[.!?](\s|$)/);return (m?m[0]:t).trim();}
+  function brief(t){const parts=t.match(/[^.!?]+[.!?]+/g)||[t];let out=parts[0].trim();if(out.length<70&&parts[1])out+=' '+parts[1].trim();return out;}
   function cover(ctx,img,x,y,w,h){const s=Math.max(w/img.width,h/img.height);const iw=img.width*s,ih=img.height*s;ctx.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);}
 
   async function draw(picks){
@@ -33,7 +33,7 @@ window.StoryCard = (function(){
     ctx.font='600 112px Fraunces, Georgia, serif';ctx.fillText('Past.',72,370);ctx.fillText('Present.',72,480);
     ctx.fillStyle=C.gold;ctx.fillText('Future.',72,590);
     // rows
-    const top=660,rowH=370,iw=270,ih=330,tx=72+iw+44,tw=W-tx-64;
+    const top=670,rowH=362,iw=270,ih=330,tx=72+iw+44,tw=W-tx-64;
     picks.forEach((a,i)=>{const y=top+i*rowH,p=POS[i],r=READINGS[a.id].tarot;
       ctx.save();ctx.translate(72+iw/2,y+ih/2);ctx.rotate((i-1)*-0.035);
       ctx.fillStyle='rgba(0,0,0,.28)';rr(-iw/2+10,-ih/2+14,iw,ih,22,ctx);ctx.fill();
@@ -47,8 +47,8 @@ window.StoryCard = (function(){
       const tl=wrap(ctx,a.title,tw,2);tl.forEach((l,k)=>ctx.fillText(l,tx,y+124+k*56));
       let yy=y+124+(tl.length-1)*56+48;
       ctx.font='700 28px "DM Sans", sans-serif';ctx.fillStyle=p[4];ctx.fillText(r.theme,tx,yy);
-      ctx.font='400 28px "DM Sans", sans-serif';ctx.fillStyle='rgba(251,247,242,.92)';
-      wrap(ctx,brief(r[p[3]]),tw,Math.max(1,4-tl.length)).forEach((l,k)=>ctx.fillText(l,tx,yy+44+k*38));
+      ctx.font='400 30px "DM Sans", sans-serif';ctx.fillStyle='rgba(251,247,242,.92)';
+      wrap(ctx,brief(r[p[3]]),tw,tl.length>1?2:3).forEach((l,k)=>ctx.fillText(l,tx,yy+46+k*40));
     });
     // footer
     ctx.fillStyle=C.cream;rr(72,1764,W-144,96,48,ctx);ctx.fill();
