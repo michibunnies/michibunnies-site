@@ -10,6 +10,7 @@
 <meta property="og:image" content="images/michi.jpg">
 <link rel="icon" type="image/png" href="images/mark-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/newsletter.css?v=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FBF7F2}
@@ -104,6 +105,15 @@ html{scroll-behavior:smooth}img{max-width:100%}
 </div>
 </section>
 
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px"><section class="nl" data-newsletter hidden>
+<p class="nl-eyebrow">The Bunny Letter</p>
+<h2>Be the first to know 💌</h2>
+<p>New paintings before anyone else, limited collection drops (and when to grab them), new quizzes and readings, and notes from my journey as an artist.</p>
+<form novalidate><input type="email" name="email_address" placeholder="Your email" autocomplete="email" aria-label="Your email address" required><button type="submit">Join</button></form>
+<p class="nl-msg" aria-live="polite"></p>
+<p class="fine">No spam, ever. Unsubscribe anytime.</p>
+</section></div>
+
 <section id="shop" style="background: #1E1714; color: #FBF7F2">
 <div style="max-width: 760px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
 <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 600; font-size: 48px">Bring one home</h2>
@@ -183,10 +193,13 @@ html{scroll-behavior:smooth}img{max-width:100%}
   st.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true});
   st.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>45) (dx<0?$('next'):$('prev')).click(); });
   setColl('all');
+  const cm=location.hash.match(/^#collection-(.+)$/);
+  if(cm && COLLECTIONS.find(c=>c.id===cm[1])){ setColl(cm[1]); go(0); setTimeout(()=>$('portfolio').scrollIntoView(),60); }
   const m=location.hash.match(/^#art-(.+)$/);
   if(m && ART_BY_ID[m[1]]){ go(ART.findIndex(a=>a.id===m[1]), true); setTimeout(()=>$('portfolio').scrollIntoView(),60); }
-  else go(0);
+  else if(!cm) go(0);
 }
 </script>
+<script src="js/newsletter.js?v=1"></script>
 </body>
 </html>

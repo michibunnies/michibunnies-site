@@ -1,0 +1,12 @@
+.nl{background:#1E1714;color:#FBF7F2;border-radius:20px;padding:36px 28px;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center}
+.nl[hidden]{display:none!important}
+.nl .nl-eyebrow{margin:0;font:700 13px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E8C478}
+.nl h2{margin:0;font-family:Fraunces,serif;font-weight:600;font-size:clamp(28px,5vw,40px);line-height:1.1;color:#FBF7F2}
+.nl p{margin:0;font-size:17px;line-height:1.55;color:#E8DDD0;max-width:520px}
+.nl form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;max-width:480px;margin-top:6px}
+.nl input{flex:1 1 220px;min-width:0;min-height:52px;padding:0 20px;border-radius:999px;border:2px solid #FBF7F2;background:#FBF7F2;font:16px 'DM Sans',sans-serif;color:#1E1714}
+.nl input:focus{outline:3px solid #E8C478;outline-offset:2px}
+.nl button{min-height:52px;padding:0 28px;border-radius:999px;border:0;background:#B5121B;color:#fff;font:700 16px 'DM Sans',sans-serif;cursor:pointer}
+.nl button:hover{background:#d0202a}
+.nl .fine{font-size:13px;color:#BFB2A3}
+.nl .nl-msg{font-weight:500;color:#E8C478;min-height:1em}

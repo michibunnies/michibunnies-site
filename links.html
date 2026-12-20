@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michi Bunnies | Links</title>
+<meta name="description" content="Tarot readings, oracle cards, art quizzes, prints and more from San Francisco painter Michi Bunnies.">
+<meta property="og:title" content="Michi Bunnies">
+<meta property="og:description" content="Tarot readings, oracle cards, art quizzes, prints and more.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/cover-tarot.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/newsletter.css?v=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF7F2 radial-gradient(circle at 50% -10%,#F3D9CF 0,#FBF7F2 55%) no-repeat;color:#1E1714;font-family:'DM Sans',system-ui,sans-serif;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:40px 18px 48px;display:flex;flex-direction:column;gap:14px}
+.me{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin-bottom:10px}
+.me img.av{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center top;border:4px solid #fff;box-shadow:0 10px 24px -12px rgba(30,23,20,.6)}
+.me img.logo{height:58px;width:auto}
+.me p{margin:0;font-size:16px;color:#4A3D33;line-height:1.5}
+a.lk{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 16px;background:#fff;border:2px solid #DCCFBF;border-radius:18px;text-decoration:none;color:#1E1714;transition:transform .15s,border-color .15s,box-shadow .15s}
+a.lk:hover,a.lk:focus-visible{transform:translateY(-2px);border-color:#1E1714;box-shadow:0 12px 24px -18px rgba(30,23,20,.7)}
+a.lk.hot{background:#B5121B;border-color:#B5121B;color:#fff}
+a.lk.hot .sub{color:#FBE3E1}
+.em{font-size:26px;width:40px;text-align:center;flex:none}
+.th{width:48px;height:56px;border-radius:8px;object-fit:cover;flex:none}
+.tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.t{font-weight:700;font-size:17px;line-height:1.25}
+.sub{font-size:14px;color:#6B5A48;line-height:1.35}
+.ar{font-size:22px;opacity:.5;flex:none}
+.nl{margin-top:10px;padding:28px 20px}
+footer{text-align:center;font-size:14px;color:#6B5A48;padding:8px 0 28px}
+footer a{color:#6B5A48}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="me">
+<img class="av" src="images/michi.jpg" alt="Michi Bunnies">
+<img class="logo" src="images/logo-red.png" alt="Michi Bunnies">
+<p>Expressionist painter in San Francisco. Paintings that make you feel something 🐰🎨</p>
+</div>
+<div id="links"></div>
+<section class="nl" data-newsletter hidden>
+<p class="nl-eyebrow">The Bunny Letter</p>
+<h2>Be the first to know 💌</h2>
+<p>New paintings before anyone else, limited collection drops (and when to grab them), new quizzes and readings, and notes from my journey as an artist.</p>
+<form novalidate><input type="email" name="email_address" placeholder="Your email" autocomplete="email" aria-label="Your email address" required><button type="submit">Join</button></form>
+<p class="nl-msg" aria-live="polite"></p>
+<p class="fine">No spam, ever. Unsubscribe anytime.</p>
+</section>
+</main>
+<footer><a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a> · <a href="index.html">michibunnies website</a></footer>
+<script src="js/links.js?v=1"></script>
+<script>
+{
+  const box=document.getElementById('links');
+  LINKS.forEach(l=>{
+    const a=document.createElement('a'); a.className='lk'+(l.hot?' hot':''); a.href=l.url;
+    if(l.external && !l.url.startsWith('mailto:')){ a.target='_blank'; a.rel='noopener'; }
+    if(l.img){ const im=new Image(); im.src=l.img; im.alt=''; im.className='th'; a.appendChild(im); }
+    else { const e=document.createElement('span'); e.className='em'; e.textContent=l.emoji; e.setAttribute('aria-hidden','true'); a.appendChild(e); }
+    const tx=document.createElement('span'); tx.className='tx';
+    const t=document.createElement('span'); t.className='t'; t.textContent=l.title;
+    const s=document.createElement('span'); s.className='sub'; s.textContent=l.sub; tx.append(t,s);
+    const ar=document.createElement('span'); ar.className='ar'; ar.textContent='›'; ar.setAttribute('aria-hidden','true');
+    a.append(tx,ar); box.appendChild(a);
+  });
+  box.style.cssText='display:flex;flex-direction:column;gap:12px';
+}
+</script>
+<script src="js/newsletter.js?v=1"></script>
+</body>
+</html>
