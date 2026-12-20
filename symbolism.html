@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symbolism: the language behind my paintings | Michi Bunnies</title>
+<meta name="description" content="What the colors, animals, eyes and symbols in Michi Bunnies' paintings mean, through her own words and art history.">
+<meta property="og:title" content="Symbolism: the language behind my paintings">
+<meta property="og:description" content="What the colors, animals, eyes and symbols in Michi Bunnies' paintings mean, through her own words and art history.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/somethings-coming.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css?v=3">
+<link rel="stylesheet" href="css/symbolism.css?v=1">
+</head>
+<body class="sym">
+<div class="reviewbar"><b>Review mode.</b> Yellow = my interpretation of your work, for you to confirm or change. Dashed boxes = spots where your own words could go.</div>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<p class="eyebrow">Symbolism</p>
+<h1>The language behind <span style="color:var(--red)">my paintings.</span></h1>
+<p class="lede">I studied art history in college, and it lives in everything I paint. I paint when I'm feeling big emotions, to process them, and every color, animal, and glance carries meaning. This is my decoder: what each symbol means to me, what it has meant through history, and how the painters I love shaped the way I use it.</p>
+<div class="keys"><span class="key mine">In my words</span><span class="key hist">Through history</span><span class="key read">In my work</span></div>
+</section>
+<nav class="toc" aria-label="Sections">
+<a href="#patterns">Patterns</a><a href="#colors">Colors</a><a href="#animals">Animals</a><a href="#eyes">Eyes &amp; angles</a><a href="#influences">Influences</a><a href="#decoder">Painting by painting</a>
+</nav>
+<section class="sec" id="patterns"><h2>Patterns I keep returning to</h2><p class="lede">Some symbols show up again and again in my work. These are the threads that tie my paintings together.</p><div class="cards" id="motifs"></div></section>
+<section class="sec" id="colors"><h2>What my colors mean</h2><p class="lede">I choose colors for what they feel like, not what things look like. Here's each family, broken into the shades I use, with what they've meant across art history.</p><div id="fams"></div></section>
+<section class="sec" id="animals"><h2>The animals in my paintings</h2><p class="lede">A lot of my animals are stuffed toys and childhood companions. Each one carries a long history of meaning.</p><div class="cards" id="anims"></div></section>
+<section class="sec" id="eyes"><h2>Eyes &amp; angles</h2><p class="lede">Where a face points and where its eyes go changes everything. Painters have used the gaze for centuries to say who's holy, who's thinking, and who's inviting you in.</p><div class="cards" id="gazes"></div></section>
+<section class="sec" id="influences"><h2>The painters who shaped me</h2><p class="lede">Expressionists and their neighbors taught me that color and shape can carry feeling. Here's who I learned from, and where you can see them in my work.</p><div class="cards" id="painters"></div></section>
+<section class="sec" id="decoder"><h2>Painting by painting</h2><p class="lede">Tap any symbol to read what it means.</p><div class="decoder" id="dec"></div></section>
+<section class="cta"><p class="eyebrow" style="color:#E8C478">Feel seen</p><h2>Why does a painting speak to you?</h2><p>Pick the painting you're drawn to, and we'll use its colors, gaze and symbols to show you what it reveals about you.</p><a class="btn red" href="quiz-seen.html">Take the quiz</a></section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">Quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<script src="js/art.js?v=4"></script>
+<script src="js/symbols.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+if(/review/.test(location.search+location.hash)) document.body.classList.add('review');
+const PS=window.PAINT_SYMBOLS;
+const using=(field,key)=>Object.keys(PS).filter(id=>{const v=PS[id][field];return Array.isArray(v)?v.includes(key):v===key;});
+function thumbs(ids){const t=el('div','thumbs');ids.forEach(id=>{const a=ART_BY_ID[id];if(!a)return;const l=el('a');l.href='index.html#art-'+id;l.title=a.title;const im=new Image();im.src=a.img;im.alt=a.title;im.loading='lazy';l.appendChild(im);t.appendChild(l);});return t;}
+function lab(cls,txt){return el('p','lab '+cls,txt);}
+function card(id,title,lead,o){
+  const c=el('article','sc');c.id=id;const top=el('div','top');if(lead)top.appendChild(lead);top.appendChild(el('h4',null,title));c.appendChild(top);
+  if(o.hist){c.appendChild(lab('hist','Through history'));if(Array.isArray(o.hist)){const u=el('ul');o.hist.forEach(h=>u.appendChild(el('li',null,h)));c.appendChild(u);}else c.appendChild(el('p',null,o.hist));}
+  if(o.mine){c.appendChild(lab('mine','In my words'));c.appendChild(el('blockquote',null,o.mine));}
+  else if(o.mine===null){c.appendChild(el('p','todo','✎ Add your own words here: what does this mean to you?'));}
+  if(o.read){c.appendChild(lab('read','In my work'));c.appendChild(el('p','check',o.read));}
+  if(o.tie){c.appendChild(lab('read','In my work'));c.appendChild(el('p','check',o.tie));}
+  if(o.ids&&o.ids.length)c.appendChild(thumbs(o.ids));
+  return c;}
+MOTIFS.forEach(m=>$('motifs').appendChild(card('m-'+m.key,m.name,null,{hist:m.hist,mine:m.mine,read:m.read,ids:using('motifs',m.key)})));
+COLOR_FAMILIES.forEach(f=>{const box=el('div','fam');box.appendChild(el('h3',null,f.family));box.appendChild(el('p','check',f.intro));const cs=el('div','cards');
+  f.shades.forEach(s=>{const sw=el('span','sw');sw.style.background=s.hex;cs.appendChild(card('c-'+s.key,s.name,sw,{hist:s.hist,mine:s.mine,read:s.read,ids:using('colors',s.key)}));});
+  box.appendChild(cs);$('fams').appendChild(box);});
+const EMO={bunny:'🐰',dog:'🐶',bear:'🧸',duck:'🦆',squirrel:'🐿️',lemur:'🐒'};
+ANIMALS.forEach(a=>$('anims').appendChild(card('a-'+a.key,a.name,el('span','emo',EMO[a.key]||'🐾'),{hist:a.hist,mine:a.mine,read:a.read,ids:using('animals',a.key)})));
+const GEMO={frontal:'🙂',direct:'👁️',threequarter:'↗️',profile:'👤',downcast:'😔',closed:'😌',hidden:'🙈',hollow:'😱',animal:'🐾'};
+GAZES.forEach(g=>$('gazes').appendChild(card('g-'+g.key,g.name,el('span','emo',GEMO[g.key]),{hist:g.hist,mine:g.mine,read:g.read,ids:using('gaze',g.key)})));
+PAINTERS.forEach(p=>{const c=card('i-'+p.name.split(' ')[0].toLowerCase(),p.name,null,{hist:p.what,tie:p.tie,ids:p.art});c.querySelector('.top').appendChild(el('span','lab hist',p.years));$('painters').appendChild(c);});
+ART.forEach(a=>{const s=PS[a.id];if(!s)return;const d=el('article','dp');d.id='p-'+a.id;const im=new Image();im.src=a.img;im.alt=a.title;im.loading='lazy';
+  const l=el('a');l.href='index.html#art-'+a.id;l.appendChild(im);d.appendChild(l);const r=el('div');r.appendChild(el('h4',null,a.title));const ch=el('div','chips');
+  const chip=(href,txt,color)=>{const x=el('a');x.href=href;if(color){const i=el('i');i.style.background=color;x.appendChild(i);}x.append(txt);ch.appendChild(x);};
+  s.colors.forEach(k=>chip('#c-'+k,SHADES[k].name,SHADES[k].hex));
+  if(s.gaze)chip('#g-'+s.gaze,'👁 '+GAZE_BY[s.gaze].name);
+  s.animals.forEach(k=>chip('#a-'+k,(EMO[k]||'')+' '+ANIMAL_BY[k].name));
+  s.motifs.forEach(k=>chip('#m-'+k,'✦ '+MOTIF_BY[k].name));
+  r.appendChild(ch);const m=el('a','more','Read its backstory →');m.href='index.html#art-'+a.id;r.appendChild(m);d.appendChild(r);$('dec').appendChild(d);});
+if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50);}
+}
+</script>
+</body>
+</html>

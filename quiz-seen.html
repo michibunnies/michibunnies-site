@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feel seen: why does this painting speak to you? | Michi Bunnies</title>
+<meta name="description" content="Pick the painting you're drawn to and find out what its colors, gaze and symbols reveal about you.">
+<meta property="og:title" content="Feel seen: why does this painting speak to you?">
+<meta property="og:description" content="Pick the painting you're drawn to and find out what its colors, gaze and symbols reveal about you.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/grief-and-relief.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css?v=3">
+<link rel="stylesheet" href="css/cards.css?v=3">
+<style>.pulls{display:grid;gap:12px}.pulls .opt{font-size:18px}.layer{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}.layer .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);display:flex;align-items:center;gap:8px}.layer .k i{width:14px;height:14px;border-radius:50%;display:inline-block}.layer h3{font-family:Fraunces,serif;font-size:22px;margin:0}.layer p{margin:0;font-size:16px;line-height:1.6}.layer a{font-size:14px;font-weight:700}.layers{display:flex;flex-direction:column;gap:12px}.chosen{display:flex;gap:14px;align-items:center}.chosen img{width:84px;height:84px;object-fit:cover;border-radius:10px}</style>
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main class="wide">
+<section class="screen on" id="pick">
+<p class="eyebrow">Feel seen</p>
+<h1>Why does this painting <span style="color:var(--red)">speak to you?</span></h1>
+<p class="lede">Don't think, just feel. Tap the painting you're most drawn to right now. We'll read its colors, its gaze and its symbols, using centuries of art history, to show you what it reveals about you.</p>
+<div class="choose" id="grid"></div>
+</section>
+<section class="screen" id="pull">
+<div class="chosen"><img id="pimg" alt=""><p class="lede" style="margin:0">You chose <b id="ptitle"></b>.</p></div>
+<h2>What pulled you in first?</h2>
+<div class="pulls" id="pulls"></div>
+<button class="back" id="back">← Pick a different painting</button>
+</section>
+<section class="screen result" id="result">
+<p class="eyebrow">Why it speaks to you</p>
+<h1 id="rhead"></h1>
+<p class="body" id="rtext"></p>
+<img class="result-art" id="rimg" alt="">
+<p class="eyebrow">Everything this painting sees in you</p>
+<div class="layers" id="layers"></div>
+<div class="ctas">
+<a class="btn red" id="rsym">Read this painting's symbolism</a>
+<a class="btn ghost" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<button class="btn ghost" id="share">Share my result</button>
+</div>
+<div class="more-quizzes"><p class="eyebrow">Try another</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="again">↺ Choose again</button>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="symbolism.html">Symbolism</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js?v=4"></script>
+<script src="js/readings.js?v=3"></script>
+<script src="js/symbols.js?v=1"></script>
+<script src="js/quizzes.js?v=6"></script>
+<script src="js/cards-common.js?v=3"></script>
+<script>
+{
+const {$,el}=MB, PS=PAINT_SYMBOLS;
+let cur=null;
+function grid(){ const g=$('grid'); g.innerHTML='';
+  MB.shuffle(ART).forEach((a,i)=>{ const b=el('button'); b.style.animationDelay=(i*25)+'ms'; b.setAttribute('aria-label',a.title);
+    const im=new Image(); im.src=a.img; im.alt=a.title; im.loading='lazy'; b.appendChild(im); b.onclick=()=>ask(a.id); g.appendChild(b); }); }
+function symbolOf(s){ return s.animals.length ? {d:ANIMAL_BY[s.animals[0]],href:'a-'+s.animals[0]} : (s.motifs.length ? {d:MOTIF_BY[s.motifs[0]],href:'m-'+s.motifs[0]} : null); }
+function ask(id){ cur=id; const a=ART_BY_ID[id], s=PS[id]; $('pimg').src=a.img; $('ptitle').textContent=a.title;
+  const opts=[['colors','🎨','The colors']];
+  if(s.gaze) opts.push(['eyes','👁','The eyes and the face']);
+  if(symbolOf(s)) opts.push(['symbol','✦', s.animals.length?'The '+ANIMAL_BY[s.animals[0]].name.toLowerCase():'A symbol or detail']);
+  opts.push(['feeling','💗','The feeling it gave me']);
+  const box=$('pulls'); box.innerHTML='';
+  opts.forEach(([k,e,t])=>{ const b=el('button','opt'); const s1=el('span','emoji',e); b.append(s1,t); b.onclick=()=>result(id,k); box.appendChild(b); });
+  MB.show('pull'); }
+function layer(kind,color,head,text,href){ const d=el('div','layer'); const k=el('p','k'); if(color){const i=el('i');i.style.background=color;k.appendChild(i);} k.append(kind); d.appendChild(k);
+  d.appendChild(el('h3',null,head)); d.appendChild(el('p',null,text)); if(href){const l=el('a',null,'What this means in art history →'); l.href='symbolism.html#'+href; d.appendChild(l);} return d; }
+function result(id,pull){ cur=id; history.replaceState(null,'','#'+id+'.'+pull);
+  const a=ART_BY_ID[id], s=PS[id], o=READINGS[id].oracle, c0=SHADES[s.colors[0]], g=s.gaze&&GAZE_BY[s.gaze], sym=symbolOf(s);
+  const L={
+    colors:{head:c0.you.head, text:c0.you.text, node:()=>layer('The color · '+c0.name,c0.hex,c0.you.head,c0.you.text,'c-'+c0.key)},
+    eyes: g && {head:g.you.head, text:g.you.text, node:()=>layer('The gaze · '+g.name,null,g.you.head,g.you.text,'g-'+g.key)},
+    symbol: sym && {head:sym.d.you.head, text:sym.d.you.text, node:()=>layer('The symbol · '+sym.d.name,null,sym.d.you.head,sym.d.you.text,sym.href)},
+    feeling:{head:'You\u2019re in a season of '+o.word+'.', text:o.message, node:()=>layer('The feeling · '+o.word,null,'You\u2019re in a season of '+o.word+'.',o.message,null)}
+  };
+  const main=L[pull]||L.colors; $('rhead').textContent=main.head; $('rtext').textContent=main.text;
+  $('rimg').src=a.img; $('rimg').alt=a.title+', a painting by Michi Bunnies';
+  const box=$('layers'); box.innerHTML='';
+  ['colors','eyes','symbol','feeling'].filter(k=>k!==pull&&L[k]).forEach(k=>box.appendChild(L[k].node()));
+  const c1=s.colors[1]&&SHADES[s.colors[1]]; if(c1 && pull==='colors') box.insertBefore(layer('Also the color · '+c1.name,c1.hex,c1.you.head,c1.you.text,'c-'+c1.key), box.firstChild);
+  $('rsym').href='symbolism.html#p-'+id; $('rbuy').href=a.shop; MB.moreQuizzes('quiz-seen.html'); MB.show('result'); }
+$('share').onclick=()=>{ MB.share(`I took Michi Bunnies' "Feel seen" quiz: ${$('rhead').textContent} Which painting speaks to you?`); };
+$('back').onclick=()=>MB.show('pick');
+$('again').onclick=()=>{ history.replaceState(null,'',location.pathname); grid(); MB.show('pick'); };
+grid(); const [h,p]=location.hash.slice(1).split('.'); if(PS[h]) result(h,p||'colors');
+}
+</script>
+</body>
+</html>
