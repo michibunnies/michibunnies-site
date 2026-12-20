@@ -2,7 +2,7 @@
 // and shows a preview with "Share to story" / "Save image" buttons.
 window.StoryCard = (function(){
   const W=1080, H=1920;
-  const C={bg:'#121010', cream:'#F4EBDD', ink:'#121010', mustard:'#E3A82B', teal:'#2E9A93', orange:'#D9602B', olive:'#7C8A3A', gold:'#E8C478'};
+  const C={bg:'#0E0C10', cream:'#F4EBDD', ink:'#121010', mustard:'#E3A82B', teal:'#2E9A93', orange:'#D9602B', olive:'#7C8A3A', gold:'#E8C478'};
   const POS=[['01','PAST','What you\'re letting go of','past',C.mustard],['02','PRESENT','What you need to hear now','present',C.orange],['03','FUTURE','What\'s coming','future',C.teal]];
   const load=src=>new Promise((ok,no)=>{const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=src;});
   function rr(x,y,w,h,r,ctx){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
@@ -19,21 +19,30 @@ window.StoryCard = (function(){
     const imgs=await Promise.all(picks.map(a=>load(a.img)));
     const logo=await load('images/logo-white.png').catch(()=>null);
     const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
-    // background: black, mid-century shapes, a little witchy
+    // background: black night sky, witchy & whimsical
     ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+    let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
     const star4=(x,y,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill();};
-    const burst=(x,y,r,n,col)=>{ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=4;for(let k=0;k<n;k++){const a=k*Math.PI*2/n,rr2=k%2?r*.6:r;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.18,y+Math.sin(a)*r*.18);ctx.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2);ctx.stroke();ctx.beginPath();ctx.arc(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2,7,0,7);ctx.fill();}ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();};
-    const moon=(x,y,r,col,bite)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.fillStyle=bite||C.bg;ctx.beginPath();ctx.arc(x+r*.42,y-r*.22,r*.86,0,7);ctx.fill();};
-    // mid-century blobs
-    ctx.fillStyle=C.teal;ctx.beginPath();ctx.moveTo(820,40);ctx.bezierCurveTo(1010,0,1120,150,1060,300);ctx.bezierCurveTo(1010,420,860,330,800,250);ctx.bezierCurveTo(740,170,700,70,820,40);ctx.fill();
-    moon(900,190,86,C.gold,C.teal);
-    ctx.fillStyle=C.orange;ctx.beginPath();ctx.moveTo(-40,1640);ctx.bezierCurveTo(120,1560,260,1700,200,1800);ctx.bezierCurveTo(150,1890,0,1880,-60,1860);ctx.fill();
-    ctx.fillStyle=C.olive;ctx.beginPath();ctx.arc(1090,1800,130,0,7);ctx.fill();
-    ctx.strokeStyle=C.mustard;ctx.lineWidth=5;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(1090,1800,160+k*24,Math.PI*1.0,Math.PI*1.22);ctx.stroke();}
-    burst(1000,560,70,12,C.mustard);
-    [[640,110,18,C.cream],[1010,420,12,C.gold],[700,300,10,C.gold],[60,640,14,C.gold],[1030,980,16,C.cream],[290,1700,12,C.gold],[1010,1290,18,C.cream]].forEach(a=>star4(...a));
-    // tarot-card frame
-    ctx.strokeStyle='rgba(232,196,120,.55)';ctx.lineWidth=3;rr(32,32,W-64,H-64,28,ctx);ctx.stroke();
+    // soft purple haze
+    [[900,380,520,'rgba(91,58,140,.35)'],[120,1500,560,'rgba(46,154,147,.16)'],[980,1650,420,'rgba(91,58,140,.22)']].forEach(([x,y,r,c])=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);});
+    // star field
+    for(let i=0;i<170;i++){const x=rnd()*W,y=rnd()*H,r=rnd()*2.2+.6;ctx.fillStyle=`rgba(244,235,221,${(.25+rnd()*.6).toFixed(2)})`;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
+    // glowing crescent moon
+    const mx=905,my=420,mr=105;{const g=ctx.createRadialGradient(mx,my,mr*.6,mx,my,mr*2.4);g.addColorStop(0,'rgba(232,196,120,.35)');g.addColorStop(1,'rgba(232,196,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(mx,my,mr*2.4,0,7);ctx.fill();}
+    ctx.save();ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.arc(mx+mr*.45,my-mr*.25,mr*.88,0,7,true);ctx.fillStyle=C.gold;ctx.fill('evenodd');ctx.restore();
+    // moon phases along the top
+    for(let k=0;k<7;k++){const x=560+k*64,y=118,r=17;ctx.strokeStyle='rgba(232,196,120,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
+      ctx.fillStyle=C.gold;ctx.beginPath();if(k===3){ctx.arc(x,y,r,0,7);}else{const f=(k<3?(3-k):(k-3))/3,left=k>3;ctx.arc(x,y,r,-Math.PI/2,Math.PI/2,left);ctx.ellipse(x,y,r*f,r,0,Math.PI/2,-Math.PI/2,!left);}ctx.fill();}
+    // constellation
+    const pts=[[640,560],[720,520],[790,590],[760,680],[860,720]];ctx.strokeStyle='rgba(232,196,120,.45)';ctx.lineWidth=2;ctx.setLineDash([6,8]);ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([]);
+    pts.forEach(([x,y])=>{ctx.fillStyle=C.gold;ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();});
+    // whimsical swirls
+    const swirl=(x,y,r,turns,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();for(let t=0;t<=turns*Math.PI*2;t+=.08){const rr2=r*t/(turns*Math.PI*2);const px=x+Math.cos(t)*rr2,py=y+Math.sin(t)*rr2;t?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();};
+    swirl(120,1690,70,2.5,'rgba(232,196,120,.35)',3);swirl(990,1300,46,2.2,'rgba(244,235,221,.25)',3);swirl(1010,960,34,2,'rgba(232,196,120,.3)',3);
+    // sparkles
+    [[600,240,16,C.cream],[1000,240,12,C.gold],[70,640,14,C.gold],[1020,1080,18,C.cream],[300,1735,12,C.gold],[1010,1580,16,C.gold],[530,95,10,C.cream]].forEach(a=>star4(...a));
+    // tarot-card frame with corner stars
+    ctx.strokeStyle='rgba(232,196,120,.6)';ctx.lineWidth=3;rr(32,32,W-64,H-64,28,ctx);ctx.stroke();
     ctx.strokeStyle='rgba(232,196,120,.25)';ctx.lineWidth=2;rr(46,46,W-92,H-92,20,ctx);ctx.stroke();
     // header
     ctx.fillStyle=C.cream;ctx.textBaseline='alphabetic';
