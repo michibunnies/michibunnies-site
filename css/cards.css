@@ -57,3 +57,11 @@
 [hidden]{display:none!important}
 .rd{text-align:left}
 .more-quizzes{width:100%;text-align:left}
+#storymodal{position:fixed;inset:0;z-index:50;background:rgba(30,23,20,.78);display:none;align-items:center;justify-content:center;padding:16px}
+#storymodal.on{display:flex}
+#storymodal .sm-box{position:relative;background:var(--cream);border-radius:22px;padding:20px;max-width:440px;width:100%;max-height:96vh;overflow:auto;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+#storymodal .sm-img{width:100%;display:flex;justify-content:center;min-height:200px;align-items:center}
+#storymodal .sm-img img{max-height:62vh;width:auto;max-width:100%;border-radius:14px;box-shadow:0 16px 40px -16px rgba(0,0,0,.5)}
+#storymodal .sm-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#storymodal .sm-hint{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+#storymodal .sm-x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:32px;cursor:pointer;color:var(--ink)}

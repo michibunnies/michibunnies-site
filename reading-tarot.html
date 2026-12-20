@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/quiz.css?v=3">
-<link rel="stylesheet" href="css/cards.css?v=3">
+<link rel="stylesheet" href="css/cards.css?v=4">
 </head>
 <body>
 <header>
@@ -46,7 +46,8 @@
 <div class="spread3" id="three"></div>
 <div class="readings" id="texts"></div>
 <div class="ctas" style="justify-content:center">
-<button class="btn ghost" id="share">Share my reading</button>
+<button class="btn ghost" id="story">Share to my story ✨</button>
+<button class="btn ghost" id="share">Copy link</button>
 <button class="btn red" id="again">Shuffle again</button>
 </div>
 <div class="more-quizzes"><p class="eyebrow">Try another</p><div class="also-row" id="rmore"></div></div>
@@ -58,6 +59,7 @@
 <script src="js/readings.js?v=3"></script>
 <script src="js/quizzes.js?v=6"></script>
 <script src="js/cards-common.js?v=3"></script>
+<script src="js/story-card.js?v=1"></script>
 <script>
 {
 
@@ -82,6 +84,8 @@ function reveal(){ const three=$('three'), tx=$('texts'); three.innerHTML=''; tx
   MB.moreQuizzes('reading-tarot.html'); MB.show('reading'); }
 $('shuffle').onclick=startShuffle; $('reveal').onclick=reveal;
 $('again').onclick=()=>{ MB.show('intro'); setTimeout(startShuffle,400); };
+$('story').onclick=()=>StoryCard.open(picks);
+const sm=location.hash.match(/story=([\w,-]+)/); if(sm){ picks=sm[1].split(',').map(id=>ART_BY_ID[id]).filter(Boolean); if(picks.length===3){ reveal(); StoryCard.open(picks); } }
 $('share').onclick=()=>MB.share(`My art tarot reading by Michi Bunnies: Past ${picks[0].title}, Present ${picks[1].title}, Future ${picks[2].title}. Pull your own:`);
 
 }
