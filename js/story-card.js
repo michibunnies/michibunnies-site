@@ -2,8 +2,8 @@
 // and shows a preview with "Share to story" / "Save image" buttons.
 window.StoryCard = (function(){
   const W=1080, H=1920;
-  const C={red:'#B5121B', deep:'#5E0A12', pink:'#FF5C8A', gold:'#F2C14E', cream:'#FBF7F2', ink:'#1E1714', teal:'#1FB5A8'};
-  const POS=[['01','PAST','What you\'re letting go of','past',C.gold],['02','PRESENT','What you need to hear now','present',C.pink],['03','FUTURE','What\'s coming','future',C.teal]];
+  const C={bg:'#121010', cream:'#F4EBDD', ink:'#121010', mustard:'#E3A82B', teal:'#2E9A93', orange:'#D9602B', olive:'#7C8A3A', gold:'#E8C478'};
+  const POS=[['01','PAST','What you\'re letting go of','past',C.mustard],['02','PRESENT','What you need to hear now','present',C.orange],['03','FUTURE','What\'s coming','future',C.teal]];
   const load=src=>new Promise((ok,no)=>{const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=src;});
   function rr(x,y,w,h,r,ctx){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
   function wrap(ctx,text,maxW,maxLines){const words=text.split(' ');const lines=[];let line='';
@@ -19,24 +19,33 @@ window.StoryCard = (function(){
     const imgs=await Promise.all(picks.map(a=>load(a.img)));
     const logo=await load('images/logo-white.png').catch(()=>null);
     const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
-    // background
-    const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,C.red);g.addColorStop(1,C.deep);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    // wrapped-style blobs
-    ctx.fillStyle=C.pink;ctx.beginPath();ctx.arc(980,170,260,0,7);ctx.fill();
-    ctx.fillStyle=C.gold;ctx.beginPath();ctx.arc(70,1830,230,0,7);ctx.fill();
-    ctx.strokeStyle='rgba(251,247,242,.18)';ctx.lineWidth=26;
-    for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(1000,1500,140+i*70,Math.PI*.9,Math.PI*1.6);ctx.stroke();}
+    // background: black, mid-century shapes, a little witchy
+    ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+    const star4=(x,y,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill();};
+    const burst=(x,y,r,n,col)=>{ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=4;for(let k=0;k<n;k++){const a=k*Math.PI*2/n,rr2=k%2?r*.6:r;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.18,y+Math.sin(a)*r*.18);ctx.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2);ctx.stroke();ctx.beginPath();ctx.arc(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2,7,0,7);ctx.fill();}ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();};
+    const moon=(x,y,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.fillStyle=C.bg;ctx.beginPath();ctx.arc(x+r*.42,y-r*.22,r*.86,0,7);ctx.fill();};
+    // mid-century blobs
+    ctx.fillStyle=C.teal;ctx.beginPath();ctx.moveTo(820,40);ctx.bezierCurveTo(1010,0,1120,150,1060,300);ctx.bezierCurveTo(1010,420,860,330,800,250);ctx.bezierCurveTo(740,170,700,70,820,40);ctx.fill();
+    moon(880,200,92,C.gold);
+    ctx.fillStyle=C.orange;ctx.beginPath();ctx.moveTo(-40,1640);ctx.bezierCurveTo(120,1560,260,1700,200,1800);ctx.bezierCurveTo(150,1890,0,1880,-60,1860);ctx.fill();
+    ctx.fillStyle=C.olive;ctx.beginPath();ctx.arc(1060,1700,150,0,7);ctx.fill();
+    ctx.strokeStyle=C.mustard;ctx.lineWidth=5;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(1060,1700,185+k*26,Math.PI*1.05,Math.PI*1.45);ctx.stroke();}
+    burst(1000,560,70,12,C.mustard);
+    [[640,110,18,C.cream],[1010,420,12,C.gold],[700,300,10,C.gold],[60,640,14,C.gold],[1030,980,16,C.cream],[290,1700,12,C.gold],[880,1590,20,C.cream]].forEach(a=>star4(...a));
+    // tarot-card frame
+    ctx.strokeStyle='rgba(232,196,120,.55)';ctx.lineWidth=3;rr(32,32,W-64,H-64,28,ctx);ctx.stroke();
+    ctx.strokeStyle='rgba(232,196,120,.25)';ctx.lineWidth=2;rr(46,46,W-92,H-92,20,ctx);ctx.stroke();
     // header
     ctx.fillStyle=C.cream;ctx.textBaseline='alphabetic';
     if(logo){const lh=96,lw=logo.width*lh/logo.height;ctx.drawImage(logo,72,72,lw,lh);}
-    ctx.font='700 30px "DM Sans", sans-serif';ctx.letterSpacing='6px';ctx.fillText('MY ART TAROT READING',72,250);ctx.letterSpacing='0px';
+    ctx.font='700 30px "DM Sans", sans-serif';ctx.letterSpacing='6px';ctx.fillStyle=C.gold;ctx.fillText('✦ MY ART TAROT READING ✦',72,250);ctx.fillStyle=C.cream;ctx.letterSpacing='0px';
     ctx.font='600 112px Fraunces, Georgia, serif';ctx.fillText('Past.',72,370);ctx.fillText('Present.',72,480);
-    ctx.fillStyle=C.gold;ctx.fillText('Future.',72,590);
+    ctx.fillStyle=C.mustard;ctx.fillText('Future.',72,590);
     // rows
     const top=670,rowH=362,iw=270,ih=330,tx=72+iw+44,tw=W-tx-64;
     picks.forEach((a,i)=>{const y=top+i*rowH,p=POS[i],r=READINGS[a.id].tarot;
       ctx.save();ctx.translate(72+iw/2,y+ih/2);ctx.rotate((i-1)*-0.035);
-      ctx.fillStyle='rgba(0,0,0,.28)';rr(-iw/2+10,-ih/2+14,iw,ih,22,ctx);ctx.fill();
+      ctx.fillStyle='rgba(0,0,0,.5)';rr(-iw/2+10,-ih/2+14,iw,ih,22,ctx);ctx.fill();
       ctx.fillStyle=C.cream;rr(-iw/2-8,-ih/2-8,iw+16,ih+16,26,ctx);ctx.fill();
       rr(-iw/2,-ih/2,iw,ih,18,ctx);ctx.clip();cover(ctx,imgs[i],-iw/2,-ih/2,iw,ih);ctx.restore();
       // label pill
@@ -47,7 +56,7 @@ window.StoryCard = (function(){
       const tl=wrap(ctx,a.title,tw,2);tl.forEach((l,k)=>ctx.fillText(l,tx,y+124+k*56));
       let yy=y+124+(tl.length-1)*56+48;
       ctx.font='700 28px "DM Sans", sans-serif';ctx.fillStyle=p[4];ctx.fillText(r.theme,tx,yy);
-      ctx.font='400 30px "DM Sans", sans-serif';ctx.fillStyle='rgba(251,247,242,.92)';
+      ctx.font='400 30px "DM Sans", sans-serif';ctx.fillStyle='rgba(244,235,221,.88)';
       wrap(ctx,brief(r[p[3]]),tw,tl.length>1?2:3).forEach((l,k)=>ctx.fillText(l,tx,yy+46+k*40));
     });
     // footer
