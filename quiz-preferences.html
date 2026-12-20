@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What your preferences say about you | Michi Bunnies</title>
+<meta name="description" content="This or that? Your little choices reveal who you really are.">
+<meta property="og:title" content="What your preferences say about you">
+<meta property="og:description" content="This or that? Your little choices reveal who you really are.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/soft-and-intense.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css?v=3">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main>
+<section class="screen on" id="intro">
+<p class="eyebrow" id="qeyebrow"></p>
+<h1 id="qtitle"></h1>
+<p class="lede" id="qlede"></p>
+<div><button class="btn red" id="start">Tell me about me</button></div>
+<div class="collage" id="collage"></div>
+</section>
+<section class="screen" id="question">
+<div class="progress"><span id="bar"></span></div>
+<span class="qcount" id="qcount"></span>
+<h2 id="qtext"></h2>
+<div class="options" id="opts"></div>
+<button class="back" id="back">← Back</button>
+</section>
+<section class="screen loading" id="loading">
+<div class="dots"><i></i><i></i><i></i></div>
+<h2 id="loadtext"></h2>
+</section>
+<section class="screen result" id="result">
+<p class="eyebrow" id="reyebrow">Your painting is</p>
+<h1 id="rtitle"></h1>
+<p class="archetype" id="rarch"></p>
+<img class="result-art" id="rimg" alt="">
+<p class="body" id="rbody"></p>
+<p class="affirm" id="raffirm"></p>
+<div class="ctas">
+<a class="btn red" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<a class="btn ghost" id="rstory">Read its backstory</a>
+<button class="btn ghost" id="share">Share my result</button>
+</div>
+<div class="also"><p class="eyebrow">You also have a little bit of</p><div class="also-row" id="ralso"></div></div>
+<div class="more-quizzes"><p class="eyebrow">Take another quiz</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="retake">↺ Take this quiz again</button>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js?v=4"></script>
+<script src="js/quizzes.js?v=6"></script>
+<script>
+window.QUIZ = {
+slug:"quiz-preferences.html",
+plainTitle:"What your preferences say about you",
+eyebrow:"This or that",
+title:'What your preferences <span style="color:var(--red)">say about you</span>',
+lede:"Coffee or tea? Sunrise or sunset? The little choices you make without thinking reveal a lot. Go with your gut, and find out who you really are.",
+collage:["woman-with-red-cup","screaming-at-the-golden-gate-bridge","soft-and-intense","childhood-lake"],
+loading:["Reading between your choices…","Connecting the dots…","Getting to know you…"],
+resultEyebrow:"Your preferences say you're",
+archFirst:true,
+questions:[
+  {q:"Coffee or tea?", type:"list", opts:[
+    {e:"☕",t:"Coffee, slow, in my favorite mug", s:{savor:2,cozy:1}},
+    {e:"⚡",t:"Iced coffee on the go", s:{free:2,main:1}},
+    {e:"🍵",t:"Tea, and I have a whole ritual", s:{cozy:2,nostalgic:1}},
+    {e:"🌹",t:"Whatever's on the menu at the cutest café", s:{romantic:2,main:1}},
+    {e:"🌙",t:"Something warm at 2am while I overthink", s:{thinker:2}}
+  ]},
+  {q:"Sunrise or sunset?", type:"list", opts:[
+    {e:"🌅",t:"Sunrise. I love a fresh start.", s:{free:1,main:1,savor:1}},
+    {e:"🌇",t:"Sunset. Golden hour is a feeling.", s:{romantic:2,nostalgic:1}},
+    {e:"🌌",t:"Neither. Give me 3am stars.", s:{thinker:2}},
+    {e:"🛌",t:"Whichever I can see from bed", s:{cozy:2}}
+  ]},
+  {q:"Pick a Friday night.", type:"list", opts:[
+    {e:"🍷",t:"A long dinner that turns into dessert somewhere else", s:{savor:2,romantic:1}},
+    {e:"🚗",t:"Say yes to whatever plan comes up", s:{free:2}},
+    {e:"💃",t:"Getting ready is half the fun. Then dancing.", s:{main:2}},
+    {e:"🎬",t:"Blankets, snacks, a movie I've seen 10 times", s:{cozy:2,nostalgic:1}},
+    {e:"📚",t:"A deep convo that goes way too late", s:{thinker:2,romantic:1}}
+  ]},
+  {q:"Texting or calling?", type:"list", opts:[
+    {e:"💬",t:"Texting, so I can say it right", s:{thinker:1,cozy:1}},
+    {e:"📞",t:"Calling. Life's too short.", s:{free:1,main:1}},
+    {e:"🎙️",t:"Voice memos that turn into podcasts", s:{main:1,romantic:1}},
+    {e:"💌",t:"Honestly? A handwritten letter.", s:{nostalgic:2,romantic:1}}
+  ]},
+  {q:"Choose a vacation.", type:"list", opts:[
+    {e:"🍝",t:"Italy, for the food alone", s:{savor:2}},
+    {e:"🎒",t:"A one-way ticket and no plan", s:{free:2}},
+    {e:"🏡",t:"A cabin with a fireplace", s:{cozy:2}},
+    {e:"🗼",t:"Paris, obviously", s:{romantic:2,main:1}},
+    {e:"🏞️",t:"Back to the lake I went to as a kid", s:{nostalgic:2}},
+    {e:"🏛️",t:"Somewhere ancient with lots of museums", s:{thinker:2,nostalgic:1}}
+  ]},
+  {q:"Your music right now is mostly…", type:"word", opts:[
+    {t:"Love songs", s:{romantic:2}},
+    {t:"Throwbacks", s:{nostalgic:2}},
+    {t:"Main-character pop", s:{main:2}},
+    {t:"Road-trip anthems", s:{free:2}},
+    {t:"Lo-fi & rain sounds", s:{cozy:2}},
+    {t:"Lyrics that wreck me", s:{thinker:2}},
+    {t:"Jazz with dinner", s:{savor:2}},
+    {t:"A bit of everything", s:{free:1,savor:1}}
+  ]},
+  {q:"Messy or tidy room?", type:"list", opts:[
+    {e:"🕯️",t:"Tidy, with candles and soft lighting", s:{cozy:1,savor:1}},
+    {e:"🌀",t:"Organized chaos. I know where everything is.", s:{thinker:1,free:1}},
+    {e:"🧸",t:"Full of things with sentimental value", s:{nostalgic:2}},
+    {e:"🪞",t:"A mirror for outfit pics, at least", s:{main:2}},
+    {e:"💐",t:"Fresh flowers make it feel like a home", s:{romantic:1,savor:1}}
+  ]},
+  {q:"Pick a texture.", type:"word", opts:[
+    {t:"Velvet", s:{savor:1,romantic:1}},
+    {t:"Wind in my hair", s:{free:2}},
+    {t:"Wool blanket", s:{cozy:2}},
+    {t:"Old paper", s:{nostalgic:1,thinker:1}},
+    {t:"Silk", s:{romantic:2}},
+    {t:"Sequins", s:{main:2}},
+    {t:"Warm bread", s:{savor:2}},
+    {t:"Cold sea water", s:{free:1,thinker:1}}
+  ]},
+  {q:"Be honest. What do you collect?", type:"list", opts:[
+    {e:"🍫",t:"Favorite restaurants and recipes", s:{savor:2}},
+    {e:"✈️",t:"Passport stamps and wild stories", s:{free:2}},
+    {e:"📸",t:"Photos. Thousands of them.", s:{nostalgic:2,main:1}},
+    {e:"📖",t:"Books I swear I'll read", s:{thinker:2,cozy:1}},
+    {e:"💘",t:"Crushes, if I'm honest", s:{romantic:2}},
+    {e:"🧦",t:"Cozy socks and mugs", s:{cozy:2}}
+  ]}
+],
+results:{
+  savor:{art:"woman-with-red-cup", arch:"The Savorer",
+    body:"You don't rush the good stuff. You notice the light in a café, the weight of a mug, the flavor of a moment. Your preferences say you're deeply sensual in the truest sense: you live through your senses, and you know pleasure isn't a reward to earn later. It's how you stay present. Your painting is Woman with Red Cup, a warm, unhurried moment held just long enough to enjoy it.",
+    affirm:"Enjoying your life is not a distraction from it. It is the point."},
+  free:{art:"screaming-at-the-golden-gate-bridge", arch:"The Wanderer",
+    body:"You'd rather have a story than a plan. Your preferences say you're spontaneous, brave, and allergic to feeling boxed in. You recharge through movement, new places, and saying yes. People feel more alive around you. Your painting is Screaming at the Golden Gate Bridge, pure release, loud and wild and unapologetic.",
+    affirm:"You were never meant to stay small or still."},
+  romantic:{art:"soft-and-intense", arch:"The Hopeless Romantic",
+    body:"You fall for golden hour, handwritten words, and people's potential. Your preferences say you see the world as something to be loved, and you feel everything at full volume. You're tender and intense at once, and that's your magic. Your painting is Soft and Intense, which is exactly who you are.",
+    affirm:"Your big heart is not a weakness. It's how you see what others miss."},
+  thinker:{art:"is-it-fiction", arch:"The Night Owl Philosopher",
+    body:"Your best thoughts happen after midnight. Your preferences say you're curious, introspective, and always looking for the meaning under the surface. Small talk drains you, but one real conversation can fuel you for a week. Your painting is Is It Fiction?, a figure stepping out of deep blues and violets, half real and half dream, like your inner world.",
+    affirm:"The questions you ask are a kind of wisdom."},
+  nostalgic:{art:"childhood-lake", arch:"The Sentimental Soul",
+    body:"You hold onto things: songs, photos, places, people. Your preferences say you're sentimental, loyal, and deeply connected to where you came from. You honor your past because it made you. Your painting is Childhood Lake, a memory painted with love.",
+    affirm:"Everything you've lived is still with you, making you wiser."},
+  main:{art:"rosie-and-blue", arch:"The Main Character",
+    body:"You show up. Your preferences say you're expressive, confident, and you understand that life is more fun when you treat it like a movie. You dress for yourself, you take the call, and you make ordinary days feel like an event. Your painting is Rosie and Blue, bold color that refuses to blend into the background.",
+    affirm:"You're allowed to take up the whole frame."},
+  cozy:{art:"dante-playing-games", arch:"The Cozy Soul",
+    body:"Your home is your sanctuary, and you've made it soft on purpose. Your preferences say you're gentle, grounded, and protective of your peace. You know rest isn't lazy, and you don't need a crowd to have a good time. Your painting is Dante Playing Games, a quiet, playful moment that feels like being at home.",
+    affirm:"Protecting your peace is a form of self-respect."}
+}
+};
+</script>
+<script src="js/quiz-engine.js?v=5"></script>
+</body>
+</html>

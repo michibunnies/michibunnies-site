@@ -51,8 +51,9 @@
 
   function showResult(key, also){
     const r = Q.results[key], a = ART[r.art];
-    $('rtitle').textContent = a.title;
-    $('rarch').textContent = r.arch;
+    if(Q.archFirst){ $('rtitle').textContent = r.arch; $('rarch').textContent = 'Your painting: ' + a.title; }
+    else { $('rtitle').textContent = a.title; $('rarch').textContent = r.arch; }
+    if(Q.resultEyebrow && $('reyebrow')) $('reyebrow').textContent = Q.resultEyebrow;
     $('rimg').src = a.img; $('rimg').alt = `${a.title}, a painting by Michi Bunnies`;
     $('rbody').textContent = r.body;
     $('raffirm').textContent = '“' + r.affirm + '”';
@@ -73,7 +74,7 @@
   $('retake').onclick = ()=>{ history.replaceState(null,'',location.pathname); i=0; answers=[]; render(); show('question'); };
   $('share').onclick = async ()=>{
     const r = Q.results[location.hash.slice(1)], a = ART[r.art];
-    const text = `I got "${a.title}" (${r.arch}) on Michi Bunnies' "${Q.plainTitle}" quiz. Which painting are you?`;
+    const text = Q.archFirst ? `I got ${r.arch} on Michi Bunnies' "${Q.plainTitle}" quiz ✨ What do you get?` : `I got "${a.title}" (${r.arch}) on Michi Bunnies' "${Q.plainTitle}" quiz. Which painting are you?`;
     try{ if(navigator.share){ await navigator.share({title:Q.plainTitle, text, url:location.href}); return; } }catch(e){ return; }
     try{ await navigator.clipboard.writeText(text+' '+location.href); }catch(e){}
     $('toast').classList.add('on'); setTimeout(()=>$('toast').classList.remove('on'),1800);

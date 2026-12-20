@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which piece speaks to your essence? | Michi Bunnies</title>
-<meta name="description" content="Tell us your favorite things and find the Michi Bunnies piece that speaks to your essence.">
-<meta property="og:title" content="Which piece speaks to your essence?">
-<meta property="og:description" content="Tell us your favorite things and find the Michi Bunnies piece that speaks to your essence.">
+<title>What's your soul's essence? | Michi Bunnies</title>
+<meta name="description" content="Your favorite things reveal what you're truly made of.">
+<meta property="og:title" content="What's your soul's essence?">
+<meta property="og:description" content="Your favorite things reveal what you're truly made of.">
 <meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/getting-cozy-with-claude.jpg">
 <link rel="icon" type="image/png" href="images/mark-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@
 <p class="eyebrow" id="qeyebrow"></p>
 <h1 id="qtitle"></h1>
 <p class="lede" id="qlede"></p>
-<div><button class="btn red" id="start">Find my painting</button></div>
+<div><button class="btn red" id="start">Find out</button></div>
 <div class="collage" id="collage"></div>
 </section>
 <section class="screen" id="question">
@@ -43,7 +43,7 @@
 <h2 id="loadtext"></h2>
 </section>
 <section class="screen result" id="result">
-<p class="eyebrow">Your painting is</p>
+<p class="eyebrow" id="reyebrow">Your painting is</p>
 <h1 id="rtitle"></h1>
 <p class="archetype" id="rarch"></p>
 <img class="result-art" id="rimg" alt="">
@@ -54,7 +54,7 @@
 <a class="btn ghost" id="rstory">Read its backstory</a>
 <button class="btn ghost" id="share">Share my result</button>
 </div>
-<div class="also"><p class="eyebrow">Your energy also echoes</p><div class="also-row" id="ralso"></div></div>
+<div class="also"><p class="eyebrow">You also have a little bit of</p><div class="also-row" id="ralso"></div></div>
 <div class="more-quizzes"><p class="eyebrow">Take another quiz</p><div class="also-row" id="rmore"></div></div>
 <button class="back" id="retake">↺ Take this quiz again</button>
 </section>
@@ -62,14 +62,16 @@
 <footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
 <div class="toast" id="toast">Link copied</div>
 <script src="js/art.js?v=4"></script>
-<script src="js/quizzes.js?v=4"></script>
+<script src="js/quizzes.js?v=6"></script>
 <script>
 window.QUIZ = {
 slug:"quiz-essence.html",
-plainTitle:"Which piece speaks to your essence?",
+plainTitle:"What's your soul's essence?",
+resultEyebrow:"Your essence",
+archFirst:true,
 eyebrow:"Your favorite things",
-title:'Which piece speaks to your <span style="color:var(--red)">essence?</span>',
-lede:"The moments you treasure, the feelings you chase, the little things that make you you. Tell us your favorites and we'll find your piece.",
+title:'What\'s your <span style="color:var(--red)">soul\'s essence?</span>',
+lede:"The moments you treasure, the feelings you chase, the little things that make you you. Tell us your favorites and discover what you're truly made of.",
 collage:["getting-cozy-with-claude","barry-on-a-mandolin","portrait-of-patty-payne","man-with-guitar"],
 loading:["Gathering your favorite things…","Feeling for your essence…","Finding your piece…"],
 questions:[
@@ -146,6 +148,6 @@ results:{
 };
 
 </script>
-<script src="js/quiz-engine.js?v=3"></script>
+<script src="js/quiz-engine.js?v=5"></script>
 </body>
 </html>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which painting matches your personality? | Michi Bunnies</title>
-<meta name="description" content="Answer honestly and meet your Michi Bunnies painting twin.">
-<meta property="og:title" content="Which painting matches your personality?">
-<meta property="og:description" content="Answer honestly and meet your Michi Bunnies painting twin.">
+<title>Who are you, really? | Michi Bunnies</title>
+<meta name="description" content="Answer honestly and discover your true personality type.">
+<meta property="og:title" content="Who are you, really?">
+<meta property="og:description" content="Answer honestly and discover your true personality type.">
 <meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/woman-with-red-cup.jpg">
 <link rel="icon" type="image/png" href="images/mark-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@
 <p class="eyebrow" id="qeyebrow"></p>
 <h1 id="qtitle"></h1>
 <p class="lede" id="qlede"></p>
-<div><button class="btn red" id="start">Find my painting</button></div>
+<div><button class="btn red" id="start">Find out</button></div>
 <div class="collage" id="collage"></div>
 </section>
 <section class="screen" id="question">
@@ -43,7 +43,7 @@
 <h2 id="loadtext"></h2>
 </section>
 <section class="screen result" id="result">
-<p class="eyebrow">Your painting is</p>
+<p class="eyebrow" id="reyebrow">Your painting is</p>
 <h1 id="rtitle"></h1>
 <p class="archetype" id="rarch"></p>
 <img class="result-art" id="rimg" alt="">
@@ -54,7 +54,7 @@
 <a class="btn ghost" id="rstory">Read its backstory</a>
 <button class="btn ghost" id="share">Share my result</button>
 </div>
-<div class="also"><p class="eyebrow">Your energy also echoes</p><div class="also-row" id="ralso"></div></div>
+<div class="also"><p class="eyebrow">You also have a little bit of</p><div class="also-row" id="ralso"></div></div>
 <div class="more-quizzes"><p class="eyebrow">Take another quiz</p><div class="also-row" id="rmore"></div></div>
 <button class="back" id="retake">↺ Take this quiz again</button>
 </section>
@@ -62,14 +62,16 @@
 <footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
 <div class="toast" id="toast">Link copied</div>
 <script src="js/art.js?v=4"></script>
-<script src="js/quizzes.js?v=4"></script>
+<script src="js/quizzes.js?v=6"></script>
 <script>
 window.QUIZ = {
 slug:"quiz-personality.html",
-plainTitle:"Which painting matches your personality?",
+plainTitle:"Who are you, really?",
+resultEyebrow:"Your personality type",
+archFirst:true,
 eyebrow:"A personality quiz",
-title:'Which painting matches your <span style="color:var(--red)">personality?</span>',
-lede:"How you think, how you love, how you show up at the party. Answer honestly and meet your painting twin.",
+title:'Who are you, <span style="color:var(--red)">really?</span>',
+lede:"How you think, how you love, how you show up at the party. Answer honestly and discover your true personality type.",
 collage:["woman-with-red-cup","dante-playing-games","trench","blue-boy"],
 loading:["Studying your vibe…","Consulting the paintings…","Finding your twin…"],
 questions:[
@@ -146,6 +148,6 @@ results:{
 };
 
 </script>
-<script src="js/quiz-engine.js?v=3"></script>
+<script src="js/quiz-engine.js?v=5"></script>
 </body>
 </html>
