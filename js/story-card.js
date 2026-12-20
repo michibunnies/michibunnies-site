@@ -23,15 +23,15 @@ window.StoryCard = (function(){
     ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
     const star4=(x,y,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill();};
     const burst=(x,y,r,n,col)=>{ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=4;for(let k=0;k<n;k++){const a=k*Math.PI*2/n,rr2=k%2?r*.6:r;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.18,y+Math.sin(a)*r*.18);ctx.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2);ctx.stroke();ctx.beginPath();ctx.arc(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2,7,0,7);ctx.fill();}ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();};
-    const moon=(x,y,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.fillStyle=C.bg;ctx.beginPath();ctx.arc(x+r*.42,y-r*.22,r*.86,0,7);ctx.fill();};
+    const moon=(x,y,r,col,bite)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.fillStyle=bite||C.bg;ctx.beginPath();ctx.arc(x+r*.42,y-r*.22,r*.86,0,7);ctx.fill();};
     // mid-century blobs
     ctx.fillStyle=C.teal;ctx.beginPath();ctx.moveTo(820,40);ctx.bezierCurveTo(1010,0,1120,150,1060,300);ctx.bezierCurveTo(1010,420,860,330,800,250);ctx.bezierCurveTo(740,170,700,70,820,40);ctx.fill();
-    moon(880,200,92,C.gold);
+    moon(900,190,86,C.gold,C.teal);
     ctx.fillStyle=C.orange;ctx.beginPath();ctx.moveTo(-40,1640);ctx.bezierCurveTo(120,1560,260,1700,200,1800);ctx.bezierCurveTo(150,1890,0,1880,-60,1860);ctx.fill();
-    ctx.fillStyle=C.olive;ctx.beginPath();ctx.arc(1060,1700,150,0,7);ctx.fill();
-    ctx.strokeStyle=C.mustard;ctx.lineWidth=5;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(1060,1700,185+k*26,Math.PI*1.05,Math.PI*1.45);ctx.stroke();}
+    ctx.fillStyle=C.olive;ctx.beginPath();ctx.arc(1090,1800,130,0,7);ctx.fill();
+    ctx.strokeStyle=C.mustard;ctx.lineWidth=5;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(1090,1800,160+k*24,Math.PI*1.12,Math.PI*1.42);ctx.stroke();}
     burst(1000,560,70,12,C.mustard);
-    [[640,110,18,C.cream],[1010,420,12,C.gold],[700,300,10,C.gold],[60,640,14,C.gold],[1030,980,16,C.cream],[290,1700,12,C.gold],[880,1590,20,C.cream]].forEach(a=>star4(...a));
+    [[640,110,18,C.cream],[1010,420,12,C.gold],[700,300,10,C.gold],[60,640,14,C.gold],[1030,980,16,C.cream],[290,1700,12,C.gold],[1010,1290,18,C.cream]].forEach(a=>star4(...a));
     // tarot-card frame
     ctx.strokeStyle='rgba(232,196,120,.55)';ctx.lineWidth=3;rr(32,32,W-64,H-64,28,ctx);ctx.stroke();
     ctx.strokeStyle='rgba(232,196,120,.25)';ctx.lineWidth=2;rr(46,46,W-92,H-92,20,ctx);ctx.stroke();
