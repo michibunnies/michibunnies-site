@@ -9,7 +9,7 @@ window.QUIZZES = [
   { url: "quiz-personality.html", tag: "Personality", title: "Which painting matches your personality?",
     blurb: "How you think, love, and move through the world.", cover: "woman-with-red-cup" },
   { url: "quiz-essence.html", tag: "Favorite things", title: "Which piece speaks to your essence?",
-    blurb: "Your favorite moments, feelings, and little things.", cover: "getting-cozy-with-claude" }
+    blurb: "Your favorite moments, feelings, and little things.", cover: "getting-cozy-with-claude" },
   { url: "reading-tarot.html", tag: "Tarot reading", title: "Your past, present & future, in paint",
     blurb: "Shuffle the deck and draw three painting cards in a tarot-style spread.", img: "images/cover-tarot.jpg" },
   { url: "reading-oracle.html", tag: "Oracle card", title: "Pull an oracle card",
