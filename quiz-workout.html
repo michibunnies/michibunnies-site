@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a workout and we'll guess your favorite painting | Michi Bunnies</title>
+<meta name="description" content="Pick a playlist, a water bottle, and a random animal sidekick, and we'll guess which Michi Bunnies painting you love most.">
+<meta property="og:title" content="Build a workout and we'll guess your favorite painting">
+<meta property="og:description" content="Pick a playlist, a water bottle, and a random animal sidekick, and we'll guess which Michi Bunnies painting you love most.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/screaming-at-the-golden-gate-bridge.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css?v=3">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main>
+<section class="screen on" id="intro">
+<p class="eyebrow" id="qeyebrow"></p>
+<h1 id="qtitle"></h1>
+<p class="lede" id="qlede"></p>
+<div><button class="btn red" id="start">Let's go</button></div>
+<div class="collage" id="collage"></div>
+</section>
+<section class="screen" id="question">
+<div class="progress"><span id="bar"></span></div>
+<span class="qcount" id="qcount"></span>
+<h2 id="qtext"></h2>
+<div class="options" id="opts"></div>
+<button class="back" id="back">← Back</button>
+</section>
+<section class="screen loading" id="loading">
+<div class="dots"><i></i><i></i><i></i></div>
+<h2 id="loadtext"></h2>
+</section>
+<section class="screen result" id="result">
+<p class="eyebrow" id="reyebrow">Your painting is</p>
+<h1 id="rtitle"></h1>
+<p class="archetype" id="rarch"></p>
+<img class="result-art" id="rimg" alt="">
+<p class="body" id="rbody"></p>
+<p class="affirm" id="raffirm"></p>
+<div class="ctas">
+<a class="btn red" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<a class="btn ghost" id="rstory">Read its backstory</a>
+<button class="btn ghost" id="share">Share my result</button>
+</div>
+<div class="also"><p class="eyebrow">You also have a little bit of</p><div class="also-row" id="ralso"></div></div>
+<div class="more-quizzes"><p class="eyebrow">Take another quiz</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="retake">↺ Take this quiz again</button>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js?v=4"></script>
+<script src="js/quizzes.js?v=7"></script>
+<script>
+window.QUIZ = {
+slug:"quiz-workout.html",
+plainTitle:"Build a workout and we'll guess your favorite painting",
+eyebrow:"Totally scientific",
+title:'Build a workout and we\'ll guess your <span style="color:var(--red)">favorite painting</span>',
+lede:"Pick a playlist, a water bottle, and a random animal sidekick. Somehow, this will reveal which Michi Bunnies painting you love most. Don't ask how. It just works.",
+collage:["screaming-at-the-golden-gate-bridge","a-man-and-a-mandolin","rosie-and-blue","childhood-lake"],
+loading:["Counting your reps…","Stretching the data…","Consulting a personal trainer and a psychic…"],
+resultEyebrow:"We bet your favorite painting is",
+share:"Apparently my favorite Michi Bunnies painting is \"{title}\" because of my workout 😂 What's yours?",
+questions:[
+  {q:"First song on your workout playlist is…", type:"word", opts:[
+    {t:"Angry girl rock", s:{box:2}},
+    {t:"Rain sounds", s:{yoga:2}},
+    {t:"180 BPM, no lyrics", s:{run:2}},
+    {t:"A 2000s pop remix", s:{dance:2}},
+    {t:"A podcast I'm not listening to", s:{skip:2}},
+    {t:"Actual birdsong", s:{hike:2}},
+    {t:"Movie training montage music", s:{box:1,run:1}},
+    {t:"Whatever's stuck in my head", s:{dance:1,skip:1}}
+  ]},
+  {q:"Choose your water bottle.", type:"list", opts:[
+    {e:"🥾",t:"Dented metal one covered in stickers", s:{hike:2}},
+    {e:"⏱️",t:"A giant jug with motivational times printed on it", s:{run:2}},
+    {e:"🔮",t:"Glass, with a crystal floating inside", s:{yoga:2}},
+    {e:"💖",t:"Neon, to match my outfit", s:{dance:2}},
+    {e:"🥊",t:"A sports drink I opened with my teeth", s:{box:2}},
+    {e:"🍷",t:"Whatever's closest. It's a wine glass.", s:{skip:2}}
+  ]},
+  {q:"Pick your warm-up.", type:"list", opts:[
+    {e:"🪞",t:"Shadowboxing my reflection", s:{box:2}},
+    {e:"🌞",t:"Sun salutations, very slowly", s:{yoga:2}},
+    {e:"🚦",t:"Jogging in place at a crosswalk", s:{run:2}},
+    {e:"💃",t:"Hip rolls in the kitchen", s:{dance:2}},
+    {e:"📺",t:"Stretching to reach the remote", s:{skip:2}},
+    {e:"🥾",t:"Lacing up my boots on the porch", s:{hike:2}}
+  ]},
+  {q:"Pick the outfit colorway.", type:"swatch", opts:[
+    {t:"Knockout", c:["#1E1714","#B5121B","#F2F2F2","#7A1E1E"], s:{box:2}},
+    {t:"Sage & oat", c:["#A7B89A","#E9E1D3","#C8B6A6","#6F7F68"], s:{yoga:2}},
+    {t:"Reflective neon", c:["#D7F53B","#1F1F1F","#FF6B35","#E8E8E8"], s:{run:2}},
+    {t:"Leopard & hot pink", c:["#E94B8A","#C8964F","#2B1A12","#F7C1D9"], s:{dance:2}},
+    {t:"Pajamas, technically", c:["#C9B8E8","#F6E7F0","#9FB7E0","#FFF8EC"], s:{skip:2}},
+    {t:"Trail mix", c:["#5B6B3A","#A86B3C","#D9C59A","#2F4F4F"], s:{hike:2}}
+  ]},
+  {q:"A random animal joins your workout. Who is it?", type:"list", opts:[
+    {e:"🦘",t:"A kangaroo sparring partner", s:{box:2}},
+    {e:"🐈",t:"A cat stretching next to me, judging", s:{yoga:2}},
+    {e:"🐕",t:"A greyhound pacing me", s:{run:2}},
+    {e:"🦩",t:"A flamingo in the conga line", s:{dance:2}},
+    {e:"🦥",t:"A sloth. Honestly, my role model.", s:{skip:2}},
+    {e:"🐐",t:"A goat who knows the trail better than me", s:{hike:2}}
+  ]},
+  {q:"Non-negotiable item in your gym bag?", type:"word", opts:[
+    {t:"Hand wraps", s:{box:2}},
+    {t:"A mat", s:{yoga:2}},
+    {t:"Earbuds", s:{run:2}},
+    {t:"Lip gloss", s:{dance:2}},
+    {t:"A blanket", s:{skip:2}},
+    {t:"A trail map", s:{hike:2}},
+    {t:"Gum", s:{run:1,dance:1}},
+    {t:"A tiny crystal", s:{yoga:1,hike:1}}
+  ]},
+  {q:"Post-workout treat?", type:"list", opts:[
+    {e:"🥛",t:"Chocolate milk, like a kid", s:{box:2}},
+    {e:"🍵",t:"An iced matcha", s:{yoga:2}},
+    {e:"🍌",t:"A banana, eaten while still walking", s:{run:2}},
+    {e:"🍬",t:"Sour candy and a dance break", s:{dance:2}},
+    {e:"🍕",t:"Skipped the workout. Still having the treat.", s:{skip:2}},
+    {e:"🌯",t:"A burrito the size of my forearm", s:{hike:2}}
+  ]}
+],
+results:{
+  box:{art:"screaming-at-the-golden-gate-bridge", arch:"The Heavy Hitter",
+    body:"You don't work out to look cute. You work out to let it OUT. Of course your favorite painting is Screaming at the Golden Gate Bridge: Munch's famous scream, moved to San Francisco, with every brushstroke thrown like a punch.",
+    affirm:"Let it out. Then go get a chocolate milk."},
+  yoga:{art:"a-man-and-a-mandolin", arch:"The Flow State",
+    body:"Slow breath, soft light, a crystal in your water. Your favorite painting is A Man and a Mandolin: a dreamy watercolor of someone lost in music with his eyes closed. It's basically savasana in paint.",
+    affirm:"Inhale the good stuff. Exhale everything else."},
+  run:{art:"blue-boy", arch:"The Long-Distance Dreamer",
+    body:"You like a goal, a pace, and something on the horizon. Your favorite painting is Blue Boy, a profile turned toward somewhere far away, painted in fast, bold strokes. He's thinking about mile 12.",
+    affirm:"Keep your eyes on the horizon. You're closer than you think."},
+  dance:{art:"rosie-and-blue", arch:"The Cardio Party",
+    body:"If it doesn't have a beat, you're not doing it. Your favorite painting is Rosie and Blue: hot pink, electric teal, total main-character energy. It's a dance floor with a face.",
+    affirm:"Your body knows the choreography. Let it lead."},
+  skip:{art:"smoke-and-lines", arch:"The Rest Day Royalty",
+    body:"Rest is a workout if you do it with enough commitment. Your favorite painting is Smoke and Lines, a cool, unbothered figure drawn in quick ink, eyes half closed. Not lazy. Conserving energy.",
+    affirm:"Rest is productive. Tell the sloth I said hi."},
+  hike:{art:"childhood-lake", arch:"The Trail Wanderer",
+    body:"Your gym has no walls. Your favorite painting is Childhood Lake: bright blue water, a lone rubber ducky, and the feeling of being outside with nowhere to be. Bring a burrito.",
+    affirm:"The best views come after the hardest climbs, and snack breaks."}
+}
+};
+</script>
+<script src="js/quiz-engine.js?v=6"></script>
+</body>
+</html>

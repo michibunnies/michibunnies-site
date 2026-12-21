@@ -74,7 +74,7 @@
   $('retake').onclick = ()=>{ history.replaceState(null,'',location.pathname); i=0; answers=[]; render(); show('question'); };
   $('share').onclick = async ()=>{
     const r = Q.results[location.hash.slice(1)], a = ART[r.art];
-    const text = Q.archFirst ? `I got ${r.arch} on Michi Bunnies' "${Q.plainTitle}" quiz ✨ What do you get?` : `I got "${a.title}" (${r.arch}) on Michi Bunnies' "${Q.plainTitle}" quiz. Which painting are you?`;
+    const text = Q.share ? Q.share.replace('{title}',a.title).replace('{arch}',r.arch) : Q.archFirst ? `I got ${r.arch} on Michi Bunnies' "${Q.plainTitle}" quiz ✨ What do you get?` : `I got "${a.title}" (${r.arch}) on Michi Bunnies' "${Q.plainTitle}" quiz. Which painting are you?`;
     try{ if(navigator.share){ await navigator.share({title:Q.plainTitle, text, url:location.href}); return; } }catch(e){ return; }
     try{ await navigator.clipboard.writeText(text+' '+location.href); }catch(e){}
     $('toast').classList.add('on'); setTimeout(()=>$('toast').classList.remove('on'),1800);

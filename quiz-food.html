@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a dinner and we'll guess your favorite painting | Michi Bunnies</title>
+<meta name="description" content="Choose a plate, a condiment and a midnight snack, and we'll guess which Michi Bunnies painting you love most.">
+<meta property="og:title" content="Order a dinner and we'll guess your favorite painting">
+<meta property="og:description" content="Choose a plate, a condiment and a midnight snack, and we'll guess which Michi Bunnies painting you love most.">
+<meta property="og:image" content="https://michibunnies.github.io/michibunnies-site/images/art/portrait-of-patty-payne.jpg">
+<link rel="icon" type="image/png" href="images/mark-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css?v=3">
+</head>
+<body>
+<header>
+<a href="index.html" aria-label="Michi Bunnies, home"><img src="images/logo-red.png" alt="Michi Bunnies" style="height:54px;width:auto"></a>
+<nav aria-label="Main">
+<a class="navlink" href="index.html#portfolio">Portfolio</a>
+<a class="navlink" href="quizzes.html">Quizzes</a>
+<a class="navlink" href="index.html#about">About</a>
+<a class="btn red" href="https://fineartamerica.com/profiles/michibunniesart" target="_blank" rel="noopener" style="min-height:44px;padding:0 20px">Shop prints</a>
+</nav>
+</header>
+<main>
+<section class="screen on" id="intro">
+<p class="eyebrow" id="qeyebrow"></p>
+<h1 id="qtitle"></h1>
+<p class="lede" id="qlede"></p>
+<div><button class="btn red" id="start">Let's go</button></div>
+<div class="collage" id="collage"></div>
+</section>
+<section class="screen" id="question">
+<div class="progress"><span id="bar"></span></div>
+<span class="qcount" id="qcount"></span>
+<h2 id="qtext"></h2>
+<div class="options" id="opts"></div>
+<button class="back" id="back">← Back</button>
+</section>
+<section class="screen loading" id="loading">
+<div class="dots"><i></i><i></i><i></i></div>
+<h2 id="loadtext"></h2>
+</section>
+<section class="screen result" id="result">
+<p class="eyebrow" id="reyebrow">Your painting is</p>
+<h1 id="rtitle"></h1>
+<p class="archetype" id="rarch"></p>
+<img class="result-art" id="rimg" alt="">
+<p class="body" id="rbody"></p>
+<p class="affirm" id="raffirm"></p>
+<div class="ctas">
+<a class="btn red" id="rbuy" target="_blank" rel="noopener">Bring it home as a print</a>
+<a class="btn ghost" id="rstory">Read its backstory</a>
+<button class="btn ghost" id="share">Share my result</button>
+</div>
+<div class="also"><p class="eyebrow">You also have a little bit of</p><div class="also-row" id="ralso"></div></div>
+<div class="more-quizzes"><p class="eyebrow">Take another quiz</p><div class="also-row" id="rmore"></div></div>
+<button class="back" id="retake">↺ Take this quiz again</button>
+</section>
+</main>
+<footer>© 2026 Michi Bunnies · <a href="index.html">Home</a> · <a href="quizzes.html">More quizzes</a> · <a href="https://instagram.com/michibunniesart" target="_blank" rel="noopener">Instagram</a></footer>
+<div class="toast" id="toast">Link copied</div>
+<script src="js/art.js?v=4"></script>
+<script src="js/quizzes.js?v=7"></script>
+<script>
+window.QUIZ = {
+slug:"quiz-food.html",
+plainTitle:"Order a dinner and we'll guess your favorite painting",
+eyebrow:"Totally scientific",
+title:'Order a dinner and we\'ll guess your <span style="color:var(--red)">favorite painting</span>',
+lede:"Choose a plate, a condiment, and a midnight snack. We'll use your food choices to figure out which Michi Bunnies painting you secretly love most.",
+collage:["portrait-of-patty-payne","woman-with-red-cup","an-empty-fire","soft-and-intense"],
+loading:["Reading the menu…","Tasting your answers…","Asking the chef…"],
+resultEyebrow:"We bet your favorite painting is",
+share:"Apparently my favorite Michi Bunnies painting is \"{title}\" because of what I'd order for dinner 😂 What's yours?",
+questions:[
+  {q:"Pick a dinner plate.", type:"list", opts:[
+    {e:"🌸",t:"Grandma's mismatched floral china", s:{pasta:2}},
+    {e:"🖤",t:"A black slate board with tiny tweezered food", s:{fancy:2}},
+    {e:"🌶️",t:"A sizzling cast iron skillet", s:{spicy:2}},
+    {e:"💗",t:"A heart-shaped plate, obviously", s:{sweet:2}},
+    {e:"🍿",t:"Plate? I'm eating out of the bag.", s:{snack:2}},
+    {e:"🥏",t:"A frisbee. It's fine. It works.", s:{weird:2}}
+  ]},
+  {q:"You can bring one condiment to a desert island.", type:"word", opts:[
+    {t:"Parmesan", s:{pasta:2}},
+    {t:"Truffle oil", s:{fancy:2}},
+    {t:"Chili crisp", s:{spicy:2}},
+    {t:"Whipped cream", s:{sweet:2}},
+    {t:"Ranch", s:{snack:2}},
+    {t:"Pickle juice", s:{weird:2}},
+    {t:"Hot honey", s:{spicy:1,sweet:1}},
+    {t:"Fancy olive oil", s:{pasta:1,fancy:1}}
+  ]},
+  {q:"Pick a tablecloth.", type:"swatch", opts:[
+    {t:"Red gingham", c:["#C21E3A","#FFFFFF","#E8A0A8","#7A1E1E"], s:{pasta:2}},
+    {t:"Candlelit linen", c:["#1E1714","#6B1E2E","#E8C478","#F4EBDD"], s:{fancy:2}},
+    {t:"Five-alarm fire", c:["#E0582B","#B5121B","#F2B544","#2B0F12"], s:{spicy:2}},
+    {t:"Birthday cake", c:["#F7C1D9","#FFF1C1","#B8E1F2","#FFFFFF"], s:{sweet:2}},
+    {t:"Cheese dust", c:["#F28C28","#FFD166","#FFF3D6","#8C5A2B"], s:{snack:2}},
+    {t:"Cosmic diner", c:["#2E1A47","#1FB5A8","#E94B8A","#D7F53B"], s:{weird:2}}
+  ]},
+  {q:"It's midnight. You're standing in front of the open fridge. You grab…", type:"list", opts:[
+    {e:"🍝",t:"Cold pasta, straight from the container", s:{pasta:2}},
+    {e:"🍫",t:"One single, very expensive chocolate", s:{fancy:2}},
+    {e:"🔥",t:"Something with a warning label on the hot sauce", s:{spicy:2}},
+    {e:"🍰",t:"The last slice of cake. Sorry, roommates.", s:{sweet:2}},
+    {e:"🧀",t:"Cheese, crackers, grapes. A little board for one.", s:{snack:2}},
+    {e:"🥒",t:"Pickles dipped in peanut butter. Don't judge.", s:{weird:2}}
+  ]},
+  {q:"Crack open a fortune cookie. It says…", type:"list", opts:[
+    {e:"🇮🇹",t:"\"You will eat carbs in a sunny piazza.\"", s:{pasta:2}},
+    {e:"🥂",t:"\"Good taste is your superpower.\"", s:{fancy:2}},
+    {e:"🌋",t:"\"Your life is about to heat up.\"", s:{spicy:2}},
+    {e:"🧁",t:"\"Dessert first. Always.\"", s:{sweet:2}},
+    {e:"🥨",t:"\"Grazing is a lifestyle.\"", s:{snack:2}},
+    {e:"🛸",t:"\"Help, I'm trapped in a fortune cookie factory.\"", s:{weird:2}}
+  ]},
+  {q:"What's playing while you cook?", type:"word", opts:[
+    {t:"Italian crooners", s:{pasta:2}},
+    {t:"Candlelit jazz", s:{fancy:2}},
+    {t:"Reggaeton, loud", s:{spicy:2}},
+    {t:"Sad girl indie", s:{sweet:2}},
+    {t:"A YouTube video in another tab", s:{snack:2}},
+    {t:"Sea shanties", s:{weird:2}},
+    {t:"Nothing. I'm on the phone with my grandma.", s:{pasta:1,sweet:1}},
+    {t:"I don't cook. I assemble.", s:{snack:1,weird:1}}
+  ]},
+  {q:"Your dream food truck is called…", type:"list", opts:[
+    {e:"👵",t:"Nonna's Got Sauce", s:{pasta:2}},
+    {e:"🦪",t:"Caviar & Chill", s:{fancy:2}},
+    {e:"🥵",t:"Too Hot to Handle", s:{spicy:2}},
+    {e:"🍩",t:"Sugar, Baby", s:{sweet:2}},
+    {e:"🍟",t:"Snack Attack", s:{snack:2}},
+    {e:"🔮",t:"The Cosmic Pickle", s:{weird:2}}
+  ]}
+],
+results:{
+  pasta:{art:"portrait-of-patty-payne", arch:"The Sunday Supper Soul",
+    body:"You want food that tastes like being loved. Your favorite painting is Portrait of Grandma Patty, a glowing, haloed portrait full of warmth and sweetness. She'd absolutely make you a second plate.",
+    affirm:"Comfort food is a love language. Pass the parmesan."},
+  fancy:{art:"woman-with-red-cup", arch:"The Connoisseur",
+    body:"Candlelight, tiny plates, a glass of red. Your favorite painting is Woman with Red Cup: a figure glancing over their shoulder in a halo of light, wine in hand. Rich, moody, and a little mysterious, like your taste.",
+    affirm:"You deserve the good stuff. Order the dessert wine."},
+  spicy:{art:"an-empty-fire", arch:"The Heat Seeker",
+    body:"Mild is not in your vocabulary. Your favorite painting is An Empty Fire, built from deep reds, oranges and streaks of blue, like a face mid-bite of something way too spicy.",
+    affirm:"Life is better with a little burn."},
+  sweet:{art:"soft-and-intense", arch:"The Sweet Tooth",
+    body:"You eat dessert first and you're right. Your favorite painting is Soft and Intense: golden swirls, a glowing orb, and a face that's tender and dramatic at the same time, like a perfect crème brûlée.",
+    affirm:"Life is short. Eat the cake."},
+  snack:{art:"game-of-hearts", arch:"The Professional Grazer",
+    body:"Why have a meal when you can have twelve small ones? Your favorite painting is Game of Hearts: a stuffed blue dog, a game controller, and a cozy night in. It's a snack-and-a-show kind of painting.",
+    affirm:"Snack plates are meals. We all agree."},
+  weird:{art:"dante-playing-games", arch:"The Midnight Alchemist",
+    body:"Pickles and peanut butter? Bold. Your favorite painting is Dante Playing Games: a wide-eyed lemur on a Ouija board under creeping vines. Strange, magical, and impossible not to love, just like your snack combos.",
+    affirm:"Weird is just another word for original."}
+}
+};
+</script>
+<script src="js/quiz-engine.js?v=6"></script>
+</body>
+</html>

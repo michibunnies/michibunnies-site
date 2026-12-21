@@ -9,6 +9,8 @@ window.QUIZZES = [
     blurb: "Find out what this season of your life is really about, and what it's asking of you.", cover: "into-the-unknown" },
   { url: "reading-oracle.html", tag: "Oracle card", title: "What message is meant for you today?",
     blurb: "Shuffle, choose one card, and receive the guidance you need right now.", img: "images/cover-oracle.jpg" },
+  { url: "quiz-workout.html", tag: "Just for fun", title: "Build a workout and we'll guess your favorite painting", blurb: "Pick a playlist, a water bottle, and a random animal sidekick. Trust the process.", cover: "screaming-at-the-golden-gate-bridge" },
+  { url: "quiz-food.html", tag: "Just for fun", title: "Order a dinner and we'll guess your favorite painting", blurb: "Choose a plate, a condiment, and a midnight snack. We'll take it from there.", cover: "portrait-of-patty-payne" },
   { url: "quiz-aura.html", tag: "Energy", title: "What color is your aura?",
     blurb: "Discover the energy you carry and how others feel it.", cover: "rosie-and-blue" },
   { url: "quiz-personality.html", tag: "Personality", title: "Who are you, really?",
