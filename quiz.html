@@ -73,23 +73,23 @@ title:'What chapter of life <span style="color:var(--red)">are you in?</span>',
 lede:"Tell us where you're at, emotionally, spiritually, honestly. Find out what this season of your life is really about, and what it's asking of you.",
 collage:["into-the-unknown","soft-and-intense","an-empty-fire","focus-on-the-outcome"],
 questions:[
-  {q:"Okay, real talk. How are you actually feeling lately?", type:"list", opts:[
-    {e:"🔥",t:"Tired. Running on fumes but still going.", s:{fire:2,scream:1}},
-    {e:"🌀",t:"Excited and nervous, everything's shifting.", s:{unknown:2,outcome:1}},
-    {e:"🌧️",t:"Tender. Processing something heavy.", s:{grief:2,soft:1}},
-    {e:"🌊",t:"I just want peace and quiet.", s:{lake:2,fire:1}},
-    {e:"🌋",t:"Overwhelmed. It's a lot. It's all a lot.", s:{scream:2,fire:1}},
-    {e:"💘",t:"Kind of in my feelings about someone.", s:{hearts:2,soft:1}}
+  {q:"You find an old notebook. What's on the last page you wrote on?", type:"list", opts:[
+    {e:"📝",t:"A to-do list a mile long, nothing crossed off", s:{fire:2,outcome:1}},
+    {e:"🧳",t:"A packing list for somewhere I've never been", s:{unknown:2}},
+    {e:"✉️",t:"A letter I never sent", s:{grief:2,soft:1}},
+    {e:"💌",t:"Someone's name, doodled in the margin. Twice.", s:{hearts:2}},
+    {e:"🌼",t:"A pressed flower and nothing else", s:{lake:2,soft:1}},
+    {e:"🖊️",t:"Scribbles so hard they tore the paper", s:{scream:2}}
   ]},
-  {q:"What chapter of life are you in right now?", type:"list", opts:[
-    {e:"🚪",t:"A beginning. New city, new job, new me.", s:{unknown:2}},
-    {e:"🍂",t:"An ending. Closing a door, letting go.", s:{grief:2}},
-    {e:"🧱",t:"Building. Grinding toward a big dream.", s:{outcome:2,fire:1}},
-    {e:"🕯️",t:"Healing. Coming back to myself.", s:{grief:1,lake:2}},
-    {e:"🎢",t:"Chaos. Honestly, I don't even know.", s:{scream:2,unknown:1}},
-    {e:"🌹",t:"Romance era. Love is the main plot.", s:{hearts:2}}
+  {q:"Quick, check your phone battery. Which one feels right?", type:"list", opts:[
+    {e:"🪫",t:"3%. I'm still out. I'll figure it out.", s:{fire:2,scream:1}},
+    {e:"🔋",t:"100%. Charged it for a big day.", s:{outcome:2}},
+    {e:"🌙",t:"84%. It's been on Do Not Disturb all day.", s:{lake:2}},
+    {e:"💬",t:"12%. I keep reopening the same chat.", s:{hearts:2,soft:1}},
+    {e:"🎧",t:"41%. Same sad song on repeat.", s:{grief:2}},
+    {e:"✈️",t:"No idea. It's in airplane mode somewhere new.", s:{unknown:2}}
   ]},
-  {q:"Pick the colors that feel like you today.", type:"swatch", opts:[
+  {q:"Pick the sky you'd paint tonight.", type:"swatch", opts:[
     {t:"Ember", c:["#2B0F12","#8E1B1B","#E0582B","#F2B544"], s:{fire:2,scream:1}},
     {t:"Kaleidoscope", c:["#2E7D6B","#E94B8A","#F5C842","#4A6FD1"], s:{unknown:2,outcome:1}},
     {t:"Dusk", c:["#3B2A4A","#7A4A6A","#C9846B","#E7C8A8"], s:{grief:2,soft:1}},
@@ -97,7 +97,7 @@ questions:[
     {t:"Lake day", c:["#1E88C8","#5BC0EB","#F7E36B","#7DBE6E"], s:{lake:2}},
     {t:"Deep blue love", c:["#0F2A5C","#2E5FA8","#C21E3A","#F1E4D3"], s:{hearts:2,outcome:1}}
   ]},
-  {q:"Which word are you drawn to right now? Don't overthink it.", type:"word", opts:[
+  {q:"Whisper one word into a jar and bury it in the garden.", type:"word", opts:[
     {t:"Release", s:{grief:2,scream:1}},
     {t:"Becoming", s:{unknown:2,outcome:1}},
     {t:"Devotion", s:{hearts:2,soft:1}},
@@ -107,6 +107,26 @@ questions:[
     {t:"Tenderness", s:{soft:2,grief:1}},
     {t:"Unhinged", s:{scream:2}}
   ]},
+  {q:"A stranger hands you a tiny brass key. What does it open?", type:"list", opts:[
+    {e:"🏠",t:"A house in a city I've never been to", s:{unknown:2}},
+    {e:"📦",t:"A box of old letters and photos", s:{grief:2,lake:1}},
+    {e:"🛶",t:"A little cabin by a lake", s:{lake:2}},
+    {e:"🎨",t:"A studio with my name on the door", s:{outcome:2}},
+    {e:"💘",t:"Someone's diary. And I'm in it.", s:{hearts:2}},
+    {e:"🛏️",t:"A quiet room where nobody needs anything from me", s:{fire:2}},
+    {e:"🔊",t:"A soundproof room. Don't ask why.", s:{scream:2}},
+    {e:"🌷",t:"A garden gate, overgrown with roses", s:{soft:2}}
+  ]},
+  {q:"Your current playlist is called…", type:"word", opts:[
+    {t:"Running on Fumes", s:{fire:2}},
+    {t:"Pack Your Bags", s:{unknown:2}},
+    {t:"Soft Launch 💘", s:{hearts:2}},
+    {t:"Crying in the Car (Healing Edit)", s:{grief:2,soft:1}},
+    {t:"Lake House, No Wifi", s:{lake:2}},
+    {t:"Vision Board Bangers", s:{outcome:2}},
+    {t:"SCREAM ALONG", s:{scream:2}},
+    {t:"Delicate Things", s:{soft:2}}
+  ]},
   {q:"Your perfect free afternoon looks like…", type:"list", opts:[
     {e:"🛌",t:"Doing absolutely nothing. Horizontal. Blankets.", s:{fire:2,lake:1}},
     {e:"🏞️",t:"Somewhere outdoors by the water.", s:{lake:2}},
@@ -115,15 +135,6 @@ questions:[
     {e:"🗺️",t:"Getting a little lost somewhere new.", s:{unknown:2}},
     {e:"🍷",t:"A long date with someone special.", s:{hearts:2}},
     {e:"🎤",t:"Screaming songs in the car.", s:{scream:2,soft:1}}
-  ]},
-  {q:"What does your soul need more of?", type:"list", opts:[
-    {e:"😴",t:"Rest", s:{fire:2}},
-    {e:"🫂",t:"To be held, to be seen", s:{soft:2,hearts:1}},
-    {e:"🕊️",t:"Closure", s:{grief:2}},
-    {e:"✨",t:"Adventure and surprise", s:{unknown:2}},
-    {e:"🎯",t:"Clarity and momentum", s:{outcome:2}},
-    {e:"😂",t:"A good laugh, and a good scream", s:{scream:2}},
-    {e:"☀️",t:"Simplicity and sunshine", s:{lake:2}}
   ]},
   {q:"If your heart had a weather forecast this week…", type:"list", opts:[
     {e:"⛈️",t:"Thunderstorms with surprise sunshine", s:{scream:1,soft:2}},
