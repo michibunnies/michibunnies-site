@@ -8,6 +8,6 @@ window.LINKS = [
   { emoji: "✨", title: "Discover your aura, energy & essence", sub: "Free quizzes that reveal what makes you, you", url: "quizzes.html" },
   { emoji: "🖼️", title: "See my portfolio", sub: "Every painting and the story behind it", url: "index.html#portfolio" },
   { emoji: "💘", title: "Collection: Romantic Interests", sub: "Paintings about love, longing, and almost-love", url: "index.html#collection-romantic-interests", img: "images/art/into-the-unknown.jpg" },
-  { emoji: "▶️", title: "Watch me on YouTube", sub: "Painting, life, and lots of tangents", url: "https://www.youtube.com/@michibunnies", external: true },
+  { emoji: "▶️", title: "Watch me on YouTube", sub: "Mostly tangents, with advice & tips sprinkled in", url: "https://www.youtube.com/@michibunnies", external: true },
   { emoji: "💌", title: "Commissions & collabs", sub: "michibunnies@gmail.com", url: "mailto:michibunnies@gmail.com", external: true }
 ];
