@@ -29,7 +29,7 @@ window.COLOR_FAMILIES = [
     mine:null,
     read:"Teal shows up when I'm painting electricity between people: the charged, alive energy of Rosie and Blue and Won't Bite.",
     you:{head:"You're healing and coming alive at the same time.", text:"Teal pulls in people who are protective of their peace but craving something fresh. You want to feel calm and electric at once."},
-    art:["rosie-and-blue","wont-bite","portrait-of-patty-payne","game-of-hearts","is-it-fiction"]}
+    art:["rosie-and-blue","wont-bite","portrait-of-patty-payne","game-of-hearts"]}
  ]},
  { family:"Reds & pinks", intro:"Red is the loudest color in my work. It carries both fear and passion, often at the same time.", shades:[
   { key:"crimson", name:"Deep & blood red", hex:"#A3121F",
@@ -81,7 +81,7 @@ window.COLOR_FAMILIES = [
     mine:"In Childhood Lake, red, yellow and orange together mean change, potential, and the fear that mix brought up for me.",
     read:"Orange is transition: the space between who you were and who you're becoming.",
     you:{head:"You're mid-transformation.", text:"Orange pulls in people in the middle of a big change. It's scary and exciting, and that's how you know it's real."},
-    art:["childhood-lake","screaming-at-the-golden-gate-bridge","an-empty-fire","a-man-and-a-mandolin"]}
+    art:["childhood-lake","screaming-at-the-golden-gate-bridge","an-empty-fire"]}
  ]},
  { family:"Greens", intro:"Green is nature, and in my work, also longing.", shades:[
   { key:"emerald", name:"Deep green", hex:"#1E6B4A",
@@ -99,7 +99,7 @@ window.COLOR_FAMILIES = [
     mine:null,
     read:"Acid green is unease: the queasy, uncomfortable feelings I don't want to hide.",
     you:{head:"You're honest about the uncomfortable feelings.", text:"Yellow-green draws people who don't pretend everything's fine. Naming the weird feeling is the first step to moving through it."},
-    art:["screaming-at-the-golden-gate-bridge","soft-and-intense","dante-playing-games"]}
+    art:["screaming-at-the-golden-gate-bridge","soft-and-intense"]}
  ]},
  { family:"Purples", intro:"Purple shows up when I'm painting mystery and the unseen.", shades:[
   { key:"violet", name:"Violet & indigo", hex:"#5B3A8C",
@@ -107,19 +107,9 @@ window.COLOR_FAMILIES = [
           "In the Church, violet is the color of Lent and Advent: waiting, reflection and repentance.",
           "1870s–80s: the Impressionists loved violet shadows so much that critics mocked them for “violettomania.”"],
     mine:null,
-    read:"Violet is my twilight color, the space between real and imagined, like in Is It Fiction? The little purple heart in Into the Unknown feels like love I couldn't quite name.",
+    read:"Violet is my twilight color, the space between real and imagined. The little purple heart in Into the Unknown feels like love I couldn't quite name.",
     you:{head:"You live partly in another world, and it's beautiful there.", text:"Violet pulls in dreamers, intuitives and deep feelers. You notice the unseen layer of things, and you're not wrong to trust it."},
-    art:["is-it-fiction","into-the-unknown","wont-bite","dante-playing-games","a-man-and-a-mandolin"]}
- ]},
- { family:"Black, white & line", intro:"Sometimes I take color away completely.", shades:[
-  { key:"blackwhite", name:"Black, white & charcoal", hex:"#2A2522",
-    hist:["1600s Spain & the Netherlands: rich black clothing meant seriousness, dignity and wealth.",
-          "1819–1823: Goya painted his “Black Paintings” on the walls of his house, dark visions he never meant to exhibit.",
-          "Drawing in line was long seen as the bones of art, the idea before the color arrives."],
-    mine:null,
-    read:"When I draw a figure in plain black line against a wild background (Is It Fiction?), the person feels real and the color feels like their inner world, or the other way around.",
-    you:{head:"You see things clearly, without decoration.", text:"Black and white draw people who value honesty and simplicity. You'd rather see the truth than a pretty version of it."},
-    art:["is-it-fiction","smoke-and-lines","dante-playing-games"]}
+    art:["into-the-unknown","wont-bite"]}
  ]},
  { family:"All of it at once", intro:"Some feelings need every color I own.", shades:[
   { key:"spectrum", name:"Every color at once", hex:"linear-gradient(90deg,#C2185B,#F4C542,#1FB5A8,#1F3FA8,#5B3A8C)",
@@ -129,7 +119,7 @@ window.COLOR_FAMILIES = [
     mine:"For Into the Unknown, I laid out almost every color I had and heavy-handedly made swirls and scratches to capture the chaos, the beauty, the calm, the excitement, and the confusion of a love affair.",
     read:"When everything is in the painting at once, the feeling was too big and mixed for one color.",
     you:{head:"You're feeling everything at once.", text:"People drawn to a full spectrum are often holding mixed feelings, like excitement and fear, or love and confusion. You don't have to sort it all out today."},
-    art:["into-the-unknown","man-with-guitar","a-man-and-a-mandolin"]}
+    art:["into-the-unknown","man-with-guitar"]}
  ]}
 ];
 
@@ -139,7 +129,7 @@ window.GAZES = [
    you:{head:"You want to be fully seen.", text:"A straight-on face pulls in people who are tired of hiding. You crave honesty and presence: someone (maybe you) looking right at you and staying."},
    art:["grief-and-relief","soft-and-intense","into-the-unknown"]},
  { key:"direct", name:"Looking right at you", hist:"When Manet's Olympia (1863) stared straight out at the viewer, it scandalized Paris. A direct gaze makes the viewer part of the picture and turns looking into a two-way relationship.",
-   read:"When my subjects lock eyes with you (Grandma Patty, Woman with Red Cup, Getting Cozy with Claude), they're inviting you in.",
+   read:"When my subjects lock eyes with you (Grandma Patty, Holding the Red Cup, Getting Cozy with Claude), they're inviting you in.",
    you:{head:"You're ready for connection.", text:"A painting that looks back at you draws people who want real connection, not small talk. You're open, even if you're a little scared to be."},
    art:["portrait-of-patty-payne","woman-with-red-cup","getting-cozy-with-claude","somethings-coming"]},
  { key:"threequarter", name:"Three-quarter turn, glancing away", hist:"Renaissance painters, especially in the Netherlands and Italy, made the three-quarter view standard because it shows depth and thought. A face turned slightly away feels like a real person mid-moment.",
@@ -147,17 +137,17 @@ window.GAZES = [
    you:{head:"You're always thinking a step ahead.", text:"A glancing, three-quarter face draws thoughtful people with a rich private world. You're present, and also somewhere else."},
    art:["rosie-and-blue"]},
  { key:"profile", name:"Profile, looking elsewhere", hist:"Roman coins and early Renaissance portraits, like Piero della Francesca's Duke and Duchess of Urbino (c. 1473–75), used the profile for dignity and distance. The subject doesn't look back; they look toward something.",
-   read:"My profile faces (Blue Boy, Is It Fiction?, Focus on the Outcome) look toward a future or another world.",
+   read:"My profile faces (Blue Boy, Focus on the Outcome) look toward a future or another world.",
    you:{head:"You're focused on where you're going.", text:"Profiles pull in people with a vision. Your eyes are on something ahead, and you're ready to move toward it."},
-   art:["blue-boy","is-it-fiction","focus-on-the-outcome"]},
+   art:["blue-boy","focus-on-the-outcome"]},
  { key:"downcast", name:"Eyes lowered", hist:"Downcast eyes have signaled modesty, grief and inner life for centuries, from mourning Madonnas to Vermeer's women absorbed in letters, to the bowed head of Picasso's The Old Guitarist (1903–04).",
    read:"Lowered eyes in my work are someone sitting with a feeling: tired, tender, or deep in thought.",
    you:{head:"You're processing something quietly.", text:"Lowered eyes draw people who feel deeply but privately. You don't owe anyone a performance while you heal."},
-   art:["an-empty-fire","trench","smoke-and-lines"]},
+   art:["an-empty-fire","trench"]},
  { key:"closed", name:"Eyes closed", hist:"Closed eyes mean the inner world: dreaming, praying, listening. Odilon Redon's Closed Eyes (1890) made it a symbol of the soul turned inward, and Klimt's The Kiss (1907–08) shows surrender.",
    read:"My musicians close their eyes. It's the feeling of getting lost in something you love.",
    you:{head:"You're craving flow.", text:"Closed eyes draw people who want to get lost in something: music, love, making things. Make time for the thing that makes time disappear."},
-   art:["man-with-guitar","a-man-and-a-mandolin"]},
+   art:["man-with-guitar"]},
  { key:"hidden", name:"Eyes half hidden", hist:"Painters have long used shadow, hair and veils to hide the eyes and create mystery, from Renaissance veiled women to the hooded, unreadable eyes of Symbolist painting.",
    read:"When hair or swirls hide part of a face (Won't Bite, Soft and Intense), the person is guarded, still deciding whether to let you in.",
    you:{head:"You protect your heart, and that's wise.", text:"Half-hidden eyes draw people who open up slowly. The ones who earn your trust get all of you."},
@@ -167,9 +157,9 @@ window.GAZES = [
    you:{head:"You need a release.", text:"Hollow, screaming eyes pull in people carrying too much. Let it out: say it, write it, scream it at a bridge if you have to."},
    art:["screaming-at-the-golden-gate-bridge"]},
  { key:"animal", name:"An animal staring back", hist:"Henri Rousseau's jungle animals (Surprised!, 1891; The Dream, 1910) stare out from the leaves like they know something we don't. Frida Kahlo painted animals beside her as companions and guardians.",
-   read:"When an animal stares straight at you, like Dante the lemur, it's a messenger.",
+   read:"When an animal stares straight back at you, like the blue dog in Game of Hearts, it's a messenger.",
    you:{head:"You're open to messages.", text:"A staring animal draws people who notice signs. Pay attention to what keeps showing up for you."},
-   art:["dante-playing-games","game-of-hearts"]}
+   art:["game-of-hearts"]}
 ];
 
 window.ANIMALS = [
@@ -198,11 +188,6 @@ window.ANIMALS = [
    mine:"In art, squirrels often symbolize foresight, resourcefulness, and diligence. Focus on the Outcome encourages the viewer to reflect on their mindset and what they desire in life.",
    read:"The squirrel is the part of you that plans and prepares for the life you want.",
    you:{head:"You're building toward something.", text:"The squirrel draws people who prepare. Keep stacking up small wins; your future self will thank you."}},
- { key:"lemur", name:"Lemur", art:["dante-playing-games"],
-   hist:"Carl Linnaeus named lemurs after the lemures, restless spirits of the dead in Roman belief, because of their glowing eyes and quiet nighttime movement. In Madagascar, some traditions treat lemurs as ancestors.",
-   mine:"Lemurs often represent ancestral spirits, balance, community, and the fragility of the natural world. Dante is welcoming us on a journey to explore the wild and magical world of the spirits.",
-   read:"Dante, with his hands on a Ouija board under creeping vines, is a guide between worlds.",
-   you:{head:"Your guides are close.", text:"The lemur draws people who feel the spiritual world nearby. Trust the signs; you're not imagining them."}}
 ];
 
 window.MOTIFS = [
@@ -236,7 +221,7 @@ window.MOTIFS = [
    mine:"In Me, Myself, and I, I was noticing the substance use around me and what I valued.",
    read:"My still lifes are modern vanitas: game controllers, beer cans and candles instead of skulls and lutes.",
    you:{head:"You're asking what really matters.", text:"Still lifes draw people taking an honest look at their habits and values. You're choosing what's worth keeping."}},
- { key:"music", name:"Guitars, mandolins & music", art:["man-with-guitar","a-man-and-a-mandolin","barry-on-a-mandolin"],
+ { key:"music", name:"Guitars, mandolins & music", art:["man-with-guitar","barry-on-a-mandolin"],
    hist:"Renaissance lutes meant love and harmony (Caravaggio's The Lute Player, c. 1596). Picasso painted guitarists and mandolins again and again, from The Old Guitarist (1903–04) to Cubist guitars. Kandinsky believed painting should work like music.",
    mine:null,
    read:"Music in my work is flow and harmony, the soul getting lost in something.",
@@ -246,9 +231,9 @@ window.MOTIFS = [
    mine:"“Focus on the outcome you want,” written over the face, reminds us to be intentional.",
    read:"My words are affirmations: things I need to remember, painted big enough that you can't miss them.",
    you:{head:"You needed the reminder.", text:"Words in a painting draw people who need a message. Read it again; it's for you."}},
- { key:"spirit", name:"Spirits & the unseen", art:["dante-playing-games","portrait-of-patty-payne","somethings-coming"],
+ { key:"spirit", name:"Spirits & the unseen", art:["portrait-of-patty-payne","somethings-coming"],
    hist:"The Symbolists (1880s–1900s) painted dreams and spirits. Kandinsky and Hilma af Klint were inspired by spiritual movements, and af Klint said her paintings were guided by spirits. Frida Kahlo filled her work with personal and spiritual symbols.",
-   mine:"Dante welcomes us on a journey to explore the wild and magical world of the spirits. I hope Grandma Patty is looking over me from the spirit realm.",
+   mine:"I hope Grandma Patty is looking over me from the spirit realm.",
    read:"I paint the unseen: guides, ancestors, energy, the things I feel but can't prove.",
    you:{head:"You're spiritually open.", text:"The unseen pulls in people who feel guided. Your faith and intuition are a compass."}},
  { key:"geometry", name:"Sacred geometry: triangles, moons & squares", art:["childhood-lake"],
@@ -256,11 +241,6 @@ window.MOTIFS = [
    mine:"Like the phases of the moon, childhood is just a phase. One triangle points up in yellow, optimistic about what's to come, and one points down, fearful about what's being left behind. The red square is a warning not to be rigid.",
    read:"Childhood Lake almost uses Kandinsky's color-shape pairing: yellow triangle, red square, blue circles and moons.",
    you:{head:"You're between two phases.", text:"Shapes and moons draw people in transition. One part of you is excited, one part is scared, and both are allowed."}},
- { key:"line", name:"Plain line against wild color", art:["is-it-fiction","smoke-and-lines"],
-   hist:"Renaissance artists argued over disegno (drawing) versus colore (color): Florence believed in line and the idea; Venice believed in color and feeling.",
-   mine:null,
-   read:"In Is It Fiction?, a charcoal figure steps out of a storm of color. Reality and imagination, side by side.",
-   you:{head:"You're figuring out what's real.", text:"Line against color draws people questioning a story they've been told, or one they've told themselves. Trust what you see."}},
  { key:"classical", name:"Reworking the classics", art:["screaming-at-the-golden-gate-bridge","portrait-of-patty-payne","woman-with-red-cup","barry-on-a-mandolin"],
    hist:"Artists have always remade older art: Manet reworked Titian's Venus into Olympia, Picasso painted dozens of versions of Velázquez's Las Meninas, and Munch's The Scream has been reimagined endlessly.",
    mine:"Grandma Patty's portrait came from a headshot she gave Grandpa Bob in the 50s.",
@@ -285,9 +265,9 @@ window.PAINTERS = [
  { name:"Edvard Munch", years:"1863–1944", art:["screaming-at-the-golden-gate-bridge","somethings-coming","into-the-unknown"],
    what:"Munch painted love, anxiety, jealousy and grief as a cycle he called the Frieze of Life. The Scream (1893) turned a private moment of panic into the most famous image of anxiety ever painted.",
    tie:"Screaming at the Golden Gate Bridge brings his scream to San Francisco, and my Romantic Interests collection is my own frieze of love."},
- { name:"Pablo Picasso", years:"1881–1973", art:["man-with-guitar","a-man-and-a-mandolin","blue-boy"],
+ { name:"Pablo Picasso", years:"1881–1973", art:["man-with-guitar","blue-boy"],
    what:"Picasso's Blue Period (1901–1904) used blue for sorrow, and his Rose Period (1904–1906) warmed into pink circus scenes. With Cubism, he showed a face from many angles at once and painted guitars and mandolins again and again.",
-   tie:"My musicians, my blues, and the circus stripes behind Dante all echo him."},
+   tie:"My musicians and my blues both echo him."},
  { name:"Henri Matisse & the Fauves", years:"1905–1908", art:["rosie-and-blue","an-empty-fire","trench"],
    what:"The Fauves, or “wild beasts,” painted faces in pure, unnatural colors to express emotion. Matisse's The Green Stripe (1905) split his wife's face with green.",
    tie:"The bold color stripes across my faces are a direct descendant."},
@@ -300,12 +280,12 @@ window.PAINTERS = [
  { name:"Gustav Klimt", years:"1862–1918", art:["portrait-of-patty-payne","somethings-coming"],
    what:"After visiting the Byzantine mosaics of Ravenna in 1903, Klimt covered his portraits in gold, turning people into icons.",
    tie:"My gold halos and glowing orbs live in that same space between person and icon."},
- { name:"Hilma af Klint", years:"1862–1944", art:["somethings-coming","soft-and-intense","dante-playing-games"],
+ { name:"Hilma af Klint", years:"1862–1944", art:["somethings-coming","soft-and-intense"],
    what:"A Swedish painter who made abstract art years before most famous abstract painters, filled with orbs, spirals and symbols she said came through spirit guides.",
    tie:"My orbs are a language for energy I feel but can't see, much like hers."},
- { name:"Frida Kahlo", years:"1907–1954", art:["dante-playing-games","me-myself-and-i","focus-on-the-outcome"],
+ { name:"Frida Kahlo", years:"1907–1954", art:["me-myself-and-i","focus-on-the-outcome"],
    what:"Kahlo painted herself surrounded by animals (monkeys, parrots, dogs) and personal symbols, turning her own life and pain into a private mythology.",
-   tie:"My animals work the same way: the bunny is me, and the lemur is a guide."}
+   tie:"My animals work the same way: the bunny is me."}
 ];
 
 // Each painting's symbols (keys point to the lists above).
@@ -322,17 +302,13 @@ window.PAINT_SYMBOLS = {
  "childhood-lake":{colors:["sky","orange","crimson","yellow"], gaze:null, animals:["duck"], motifs:["geometry","childhood"]},
  "woman-with-red-cup":{colors:["crimson","emerald","gold"], gaze:"direct", animals:[], motifs:["halo","wine","classical"]},
  "trench":{colors:["rose","ultramarine","yellow"], gaze:"downcast", animals:[], motifs:["faces"]},
- "smoke-and-lines":{colors:["blackwhite"], gaze:"downcast", animals:[], motifs:["line"]},
  "me-myself-and-i":{colors:["rose","sky"], gaze:null, animals:["bunny"], motifs:["words","stilllife","childhood"]},
  "blue-boy":{colors:["ultramarine","crimson"], gaze:"profile", animals:[], motifs:["faces"]},
  "game-of-hearts":{colors:["ultramarine","teal","crimson"], gaze:"animal", animals:["dog"], motifs:["childhood","stilllife"]},
  "barry-on-a-mandolin":{colors:["ultramarine","emerald","orange"], gaze:null, animals:["bear"], motifs:["music","childhood","stilllife","classical"]},
  "focus-on-the-outcome":{colors:["ultramarine","teal","gold"], gaze:"profile", animals:["squirrel"], motifs:["words"]},
  "man-with-guitar":{colors:["spectrum","rose","orange"], gaze:"closed", animals:[], motifs:["music","love"]},
- "dante-playing-games":{colors:["blackwhite","violet","olive"], gaze:"animal", animals:["lemur"], motifs:["spirit"]},
  "screaming-at-the-golden-gate-bridge":{colors:["orange","ultramarine","olive"], gaze:"hollow", animals:[], motifs:["classical"]},
- "a-man-and-a-mandolin":{colors:["spectrum","orange","violet"], gaze:"closed", animals:[], motifs:["music"]},
- "is-it-fiction":{colors:["violet","teal","blackwhite"], gaze:"profile", animals:[], motifs:["line"]}
 };
 
 window.SHADES = {}; window.COLOR_FAMILIES.forEach(f=>f.shades.forEach(s=>window.SHADES[s.key]=s));

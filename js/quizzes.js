@@ -18,7 +18,7 @@ window.QUIZZES = [
   { url: "quiz-essence.html", tag: "Essence", title: "What's your soul's essence?",
     blurb: "Your favorite moments and feelings reveal what you're truly made of.", cover: "getting-cozy-with-claude" },
   { url: "quiz-style.html", tag: "Your style", title: "What does your taste say about you?",
-    blurb: "Pick the painting you love most and find out what it reveals about your style.", cover: "is-it-fiction" },
+    blurb: "Pick the painting you love most and find out what it reveals about your style.", cover: "trench" },
   { url: "quiz-quote.html", tag: "A message for you", title: "What do you need to hear right now?",
     blurb: "Choose the painting you're drawn to and receive the words meant for you.", cover: "somethings-coming" }
 ];

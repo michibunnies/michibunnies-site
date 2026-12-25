@@ -30,6 +30,18 @@ html{scroll-behavior:smooth}img{max-width:100%}
 .shop-link{font-weight:500;font-size:15px;padding:10px 4px}
 .story{margin:0;padding:16px 18px;background:#fff;border-left:3px solid #B5121B;border-radius:0 10px 10px 0;font-size:16px;line-height:1.65;color:#2E241E;animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.coll-cards{display:flex;gap:14px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
+.coll-cards::-webkit-scrollbar{display:none}
+.coll-card{flex:none;width:132px;background:none;border:0;padding:0;cursor:pointer;text-align:center;font:500 14px 'DM Sans',sans-serif;color:#1E1714}
+.coll-card .cv{display:block;width:132px;height:132px;border-radius:14px;overflow:hidden;background:#EFE5D8;border:3px solid transparent;transition:border-color .2s}
+.coll-card .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.coll-card .cv.all{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.coll-card .cv.all img{height:100%}
+.coll-card b{display:block;margin-top:8px;font-weight:700;line-height:1.25}
+.coll-card small{display:block;color:#8C6A3C;font-size:12px;margin-top:2px}
+.coll-card.on .cv{border-color:#B5121B}
+.coll-card.on b{color:#B5121B}
+@media(max-width:560px){.coll-card{width:104px}.coll-card .cv{width:104px;height:104px}}
 .coll-label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8C6A3C}
 .coll-select{font:500 16px 'DM Sans',sans-serif;color:#1E1714;min-height:46px;padding:0 44px 0 16px;border:2px solid #1E1714;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%231E1714' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;-webkit-appearance:none;cursor:pointer;letter-spacing:0;text-transform:none}
 .viewer{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:12px}
@@ -83,6 +95,7 @@ html{scroll-behavior:smooth}img{max-width:100%}
 <label class="coll-label">Collection
 <select id="coll" class="coll-select"></select></label>
 </div>
+<div class="coll-cards" id="collcards" role="list" aria-label="Collections"></div>
 <div class="viewer">
 <button class="nav-arrow prev" id="prev" aria-label="Previous painting">&#8249;</button>
 <div class="stage" id="stage"><img id="big" alt=""></div>
@@ -160,7 +173,7 @@ html{scroll-behavior:smooth}img{max-width:100%}
 </div>
 </footer>
 </div>
-<script src="js/art.js?v=4"></script>
+<script src="js/art.js?v=5"></script>
 <script>
 {
   const $=id=>document.getElementById(id);
@@ -168,7 +181,15 @@ html{scroll-behavior:smooth}img{max-width:100%}
   const sel=$('coll');
   sel.add(new Option('All work ('+ART.length+')','all'));
   COLLECTIONS.forEach(c=>sel.add(new Option(c.name+' ('+c.art.length+')',c.id)));
-  function setColl(id){ list = id==='all' ? ART : COLLECTIONS.find(c=>c.id===id).art.map(x=>ART_BY_ID[x]); sel.value=id; buildStrip(); }
+  const cards=document.getElementById('collcards');
+  function mkCard(id,name,count,imgs){ const b=document.createElement('button'); b.className='coll-card'; b.dataset.id=id; b.setAttribute('role','listitem');
+    const cv=document.createElement('span'); cv.className='cv'+(imgs.length>1?' all':''); imgs.forEach(src=>{const im=new Image(); im.src=src; im.alt=''; im.loading='lazy'; cv.appendChild(im);});
+    const t=document.createElement('b'); t.textContent=name; const c=document.createElement('small'); c.textContent=count+(count===1?' painting':' paintings');
+    b.append(cv,t,c); b.onclick=()=>{ setColl(id); go(0); }; cards.appendChild(b); }
+  mkCard('all','All work',ART.length,ART.slice(0,4).map(a=>a.img));
+  COLLECTIONS.forEach(c=>mkCard(c.id,c.name,c.art.length,[ART_BY_ID[c.cover||c.art[0]].img]));
+  function setColl(id){ list = id==='all' ? ART : COLLECTIONS.find(c=>c.id===id).art.map(x=>ART_BY_ID[x]); sel.value=id; buildStrip();
+    cards.querySelectorAll('.coll-card').forEach(b=>b.classList.toggle('on',b.dataset.id===id)); }
   function buildStrip(){ const s=$('strip'); s.innerHTML='';
     list.forEach((a,k)=>{ const b=document.createElement('button'); b.setAttribute('aria-label',a.title); b.setAttribute('role','listitem');
       const im=new Image(); im.src=a.img; im.alt=''; im.loading='lazy'; b.appendChild(im); b.onclick=()=>go(k); s.appendChild(b); }); }

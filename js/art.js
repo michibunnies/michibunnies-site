@@ -82,7 +82,7 @@ window.ART = [
  },
  {
   "id": "woman-with-red-cup",
-  "title": "Woman with Red Cup",
+  "title": "Holding the Red Cup",
   "img": "images/art/woman-with-red-cup.jpg",
   "shop": "https://fineartamerica.com/featured/woman-with-red-cup-michi-bunnies.html",
   "medium": "Acrylic on canvas",
@@ -95,14 +95,6 @@ window.ART = [
   "shop": "https://fineartamerica.com/featured/trench-michelle-payne.html",
   "medium": "Acrylic on canvas",
   "story": "A vibrant, abstract portrait focuses on a young man's face. Bold colors and brushstrokes give the piece a dynamic and expressive feel."
- },
- {
-  "id": "smoke-and-lines",
-  "title": "Smoke and Lines",
-  "img": "images/art/smoke-and-lines.jpg",
-  "shop": "https://fineartamerica.com/featured/smoke-and-lines-michi-bunnies.html",
-  "medium": "Sharpie on Bristol board",
-  "story": "A sketch of a man with a headband and cigarette, lined against a simple background. The man appears relaxed, wearing casual clothing."
  },
  {
   "id": "me-myself-and-i",
@@ -153,36 +145,12 @@ window.ART = [
   "story": "A person playing a guitar is depicted with swirling colorful forms enveloping them. Energetic brushstrokes create a dynamic, flowing atmosphere."
  },
  {
-  "id": "dante-playing-games",
-  "title": "Dante Playing Games",
-  "img": "images/art/dante-playing-games.jpg",
-  "shop": "https://fineartamerica.com/featured/dante-playing-games-michi-bunnies.html",
-  "medium": "Acrylic on canvas",
-  "story": "Here Bunnies depicts a lemur, named Dante, with striking eyes almost leaping off the canvas while having his hands on a Ouija board. He is surrounded by a circus-like vertical striped wall with menacing vines crawling about. Lemurs often represent ancestral spirits, balance, community, and the fragility of the natural world in artwork. He is welcoming us on a journey to explore the wild and magical world of the spirits."
- },
- {
   "id": "screaming-at-the-golden-gate-bridge",
   "title": "Screaming at the Golden Gate Bridge",
   "img": "images/art/screaming-at-the-golden-gate-bridge.jpg",
   "shop": "https://fineartamerica.com/featured/screaming-at-the-golden-gate-bridge-michi-bunnies.html",
   "medium": "Acrylic on canvas",
   "story": "The scene depicts a reinterpretation of the famous 'Scream' figure set against the backdrop of the Golden Gate Bridge. The swirling colors and expressive brushstrokes create an intense emotional atmosphere."
- },
- {
-  "id": "a-man-and-a-mandolin",
-  "title": "A Man and a Mandolin",
-  "img": "images/art/a-man-and-a-mandolin.jpg",
-  "shop": "https://fineartamerica.com/featured/a-man-and-a-mandolin-michi-bunnies.html",
-  "medium": "Watercolor on Bristol board",
-  "story": "A man is depicted playing a lute, surrounded by swirling colorful patterns. The image uses vibrant colors to create a dreamy atmosphere."
- },
- {
-  "id": "is-it-fiction",
-  "title": "Is It Fiction?",
-  "img": "images/art/is-it-fiction.jpg",
-  "shop": "https://fineartamerica.com/featured/is-it-fiction-michi-bunnies.html",
-  "medium": "Acrylic and charcoal on Bristol board",
-  "story": "A monochromatic sketch of a woman is juxtaposed with a vibrant abstract background. The colorful swirls create a dynamic and contrasting scene."
  }
 ];
 window.ART_BY_ID = Object.fromEntries(window.ART.map(a=>[a.id,a]));
@@ -190,8 +158,51 @@ window.ART_BY_ID = Object.fromEntries(window.ART.map(a=>[a.id,a]));
 // Collections (same as the Fine Art America shop). Add a painting id to a list to put it in that collection.
 window.COLLECTIONS = [
  {
+  "id": "inspired-by-classical-art",
+  "name": "Inspired by Classical Art",
+  "cover": "screaming-at-the-golden-gate-bridge",
+  "art": [
+   "portrait-of-patty-payne",
+   "woman-with-red-cup",
+   "barry-on-a-mandolin",
+   "screaming-at-the-golden-gate-bridge"
+  ]
+ },
+ {
+  "id": "nudes",
+  "name": "Nudes",
+  "cover": "getting-cozy-with-claude",
+  "art": [
+   "getting-cozy-with-claude"
+  ]
+ },
+ {
+  "id": "coming-of-age",
+  "name": "Coming of Age",
+  "cover": "childhood-lake",
+  "art": [
+   "childhood-lake",
+   "me-myself-and-i",
+   "game-of-hearts",
+   "barry-on-a-mandolin"
+  ]
+ },
+ {
+  "id": "romantic-interests",
+  "name": "Romantic Interests",
+  "cover": "into-the-unknown",
+  "art": [
+   "into-the-unknown",
+   "soft-and-intense",
+   "somethings-coming",
+   "wont-bite",
+   "man-with-guitar"
+  ]
+ },
+ {
   "id": "portraits",
   "name": "Portraits",
+  "cover": "portrait-of-patty-payne",
   "art": [
    "an-empty-fire",
    "into-the-unknown",
@@ -203,60 +214,8 @@ window.COLLECTIONS = [
    "portrait-of-patty-payne",
    "woman-with-red-cup",
    "trench",
-   "smoke-and-lines",
    "blue-boy",
    "focus-on-the-outcome"
-  ]
- },
- {
-  "id": "romantic-interests",
-  "name": "Romantic Interests",
-  "art": [
-   "into-the-unknown",
-   "soft-and-intense",
-   "somethings-coming",
-   "wont-bite",
-   "man-with-guitar"
-  ]
- },
- {
-  "id": "coming-of-age",
-  "name": "Coming of Age",
-  "art": [
-   "childhood-lake",
-   "me-myself-and-i",
-   "game-of-hearts",
-   "barry-on-a-mandolin",
-   "focus-on-the-outcome"
-  ]
- },
- {
-  "id": "animals",
-  "name": "Animals",
-  "art": [
-   "childhood-lake",
-   "me-myself-and-i",
-   "game-of-hearts",
-   "barry-on-a-mandolin",
-   "focus-on-the-outcome",
-   "dante-playing-games"
-  ]
- },
- {
-  "id": "inspired-by-classical-art",
-  "name": "Inspired by Classical Art",
-  "art": [
-   "portrait-of-patty-payne",
-   "woman-with-red-cup",
-   "barry-on-a-mandolin",
-   "screaming-at-the-golden-gate-bridge"
-  ]
- },
- {
-  "id": "nudes",
-  "name": "Nudes",
-  "art": [
-   "getting-cozy-with-claude"
   ]
  }
 ];
