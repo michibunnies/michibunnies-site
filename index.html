@@ -189,7 +189,7 @@ html{scroll-behavior:smooth}img{max-width:100%}
   mkCard('all','All work',ART.length,ART.slice(0,4).map(a=>a.img));
   COLLECTIONS.forEach(c=>mkCard(c.id,c.name,c.art.length,[ART_BY_ID[c.cover||c.art[0]].img]));
   function setColl(id){ list = id==='all' ? ART : COLLECTIONS.find(c=>c.id===id).art.map(x=>ART_BY_ID[x]); sel.value=id; buildStrip();
-    cards.querySelectorAll('.coll-card').forEach(b=>b.classList.toggle('on',b.dataset.id===id)); }
+    cards.querySelectorAll('.coll-card').forEach(b=>{ const on=b.dataset.id===id; b.classList.toggle('on',on); if(on) cards.scrollLeft=Math.max(0,b.offsetLeft-cards.offsetLeft-16); }); }
   function buildStrip(){ const s=$('strip'); s.innerHTML='';
     list.forEach((a,k)=>{ const b=document.createElement('button'); b.setAttribute('aria-label',a.title); b.setAttribute('role','listitem');
       const im=new Image(); im.src=a.img; im.alt=''; im.loading='lazy'; b.appendChild(im); b.onclick=()=>go(k); s.appendChild(b); }); }
